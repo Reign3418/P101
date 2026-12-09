@@ -166,9 +166,9 @@ export function CodingRepLab({
       const m2 = (Math.floor(Math.random() * 8) + 5) * 20;
       const sum = String(m1 + m2);
       setPrompt(lang === 'es'
-        ? `Dadas stops = [{'city': 'Raleigh', 'miles': ${m1}}, {'city': 'Richmond', 'miles': ${m2}}], calcula total_miles = sum(s['miles'] for s in stops).`
-        : `Given stops = [{'city': 'Raleigh', 'miles': ${m1}}, {'city': 'Richmond', 'miles': ${m2}}], calculate total_miles = sum(s['miles'] for s in stops).`);
-      setCode(`stops = [{'city': 'Raleigh', 'miles': ${m1}}, {'city': 'Richmond', 'miles': ${m2}}]\n# TODO: sum all 'miles' values from stops into total_miles\ntotal_miles = \nprint(total_miles)`);
+        ? `Dadas stops = [{'city': 'Raleigh', 'miles': ${m1}}, {'city': 'Richmond', 'miles': ${m2}}], recorre stops con un bucle for y acumula cada stop['miles'] en 'total_miles'.`
+        : `Given stops = [{'city': 'Raleigh', 'miles': ${m1}}, {'city': 'Richmond', 'miles': ${m2}}], loop over stops with a for loop and accumulate each stop['miles'] into 'total_miles'.`);
+      setCode(`stops = [{'city': 'Raleigh', 'miles': ${m1}}, {'city': 'Richmond', 'miles': ${m2}}]\ntotal_miles = 0\n# TODO: write a for loop that adds each stop['miles'] to total_miles\n\n\nprint(total_miles)`);
       setExpectedVal(sum);
     } else if (testVar === 'bill') {
       const prices = [30.0, 40.0, 50.0, 60.0, 80.0];
@@ -195,9 +195,9 @@ export function CodingRepLab({
       const recs = ["patient_data", "invoice_record", "system_event", "student_grade", "telemetry_log"];
       const rec = recs[Math.floor(Math.random() * recs.length)];
       setPrompt(lang === 'es'
-        ? `Usa io.BytesIO para leer b'${rec}\\n'. Decodifica y elimina el salto de línea en 'clean_record'.`
-        : `Use io.BytesIO to read b'${rec}\\n'. Decode and strip the newline into 'clean_record'.`);
-      setCode(`import io\nraw_bytes = b'${rec}\\n'\n# TODO: open raw_bytes with io.BytesIO and read the line, then decode and strip the newline into clean_record\nwith io.BytesIO(raw_bytes) as f:\n    clean_record = \nprint(clean_record)`);
+        ? `Ya se escribió '${rec}\\n' en 'record.txt'. Abre 'record.txt' en modo lectura ('r') con with open(...), lee la línea y elimina el salto de línea con .rstrip() en 'clean_record'.`
+        : `We wrote '${rec}\\n' to 'record.txt'. Open 'record.txt' in read mode ('r') with a with-block, read the line, and strip '\\n' with .rstrip() into 'clean_record'.`);
+      setCode(`with open('record.txt', 'w') as out_file:\n    out_file.write('${rec}\\n')\n\n# TODO: open 'record.txt' in 'r' mode with a with-block, read the line, and strip '\\n' into clean_record\nwith open('record.txt', 'r') as f:\n    clean_record = \nprint(clean_record)`);
       setExpectedVal(rec);
     } else if (testVar === 'status' && repData.starter && repData.starter.includes('class Player')) {
       const pairs = [
@@ -320,6 +320,173 @@ export function CodingRepLab({
         : `Fix the parking_fee(hours) calculation: 1st hour is $5, each additional hour is $3, max $20. (Formula: 5 + (hours - 1) * 3 capped at 20). Assert parking_fee(1) == 5 and parking_fee(3) == 11. Store parking_fee(${h}) in 'fee'.`);
       setCode(`def parking_fee(hours):\n    if hours < 1 or hours > 24:\n        raise ValueError('Hours must be between 1 and 24.')\n    # TODO: fix calculation (1st hr $5, add'l hrs $3, capped at 20)\n    return hours * 5\n\nassert parking_fee(1) == 5\nassert parking_fee(3) == 11\nfee = \nprint(fee)`);
       setExpectedVal(expFee);
+    } else if (testVar === 'safe_copy') {
+      const bases = [[70, 75], [82, 88], [90, 94], [60, 68, 74]];
+      const baseArr = bases[Math.floor(Math.random() * bases.length)];
+      const pts = [5, 8, 10, 12][Math.floor(Math.random() * 4)];
+      const baseStr = JSON.stringify(baseArr);
+      const expStr = JSON.stringify([...baseArr, pts]);
+      setPrompt(lang === 'es'
+        ? `Escribe add_bonus(scores, pts) que cree una copia independiente (usando .copy()), agregue pts y la devuelva SIN mutar la lista original. Dado base = ${baseStr}, guarda add_bonus(base, ${pts}) en 'safe_copy'.`
+        : `Write add_bonus(scores, pts) that creates an independent copy (using .copy()), appends pts, and returns the copy WITHOUT mutating the original list. Given base = ${baseStr}, store add_bonus(base, ${pts}) in 'safe_copy'.`);
+      setCode(`def add_bonus(scores, pts):\n    # TODO: copy scores, append pts to the copy, and return the copy (do not mutate scores!)\n    scores.append(pts)\n    return scores\n\nbase = ${baseStr}\nsafe_copy = \nassert base == ${baseStr}, 'Original list was mutated!'\nassert safe_copy is not base, 'Must return a new list object!'\nprint(safe_copy)`);
+      setExpectedVal(expStr);
+    } else if (testVar === 'roster_count') {
+      const scenarios = [
+        { code: 'CSI 115', s1: 'Maya', s2: 'Alex', s3: 'Jordan' },
+        { code: 'CSC 121', s1: 'Elena', s2: 'Sam', s3: 'Chris' },
+        { code: 'CTI 110', s1: 'Taylor', s2: 'Marcus', s3: 'Chloe' }
+      ];
+      const sc = scenarios[Math.floor(Math.random() * scenarios.length)];
+      const includeThird = Math.random() > 0.4;
+      const enrollLines = includeThird
+        ? `assert course.enroll('${sc.s1}') is True\nassert course.enroll('${sc.s2}') is True\nassert course.enroll('${sc.s3}') is True\nassert course.enroll('${sc.s1}') is False`
+        : `assert course.enroll('${sc.s1}') is True\nassert course.enroll('${sc.s2}') is True\nassert course.enroll('${sc.s1}') is False`;
+      const expCount = includeThird ? 3 : 2;
+      setPrompt(lang === 'es'
+        ? `Diseña Course(title) con self.students = [] y enroll(name) evitando duplicados (False si ya está, True si se agrega). Inscribe ${expCount} estudiantes únicos y 1 duplicado en '${sc.code}'. Guarda len(course.students) en 'roster_count'.`
+        : `Design Course(title) with self.students = [] and enroll(name) preventing duplicates (False if already enrolled, else append and return True). Enroll ${expCount} unique students plus 1 duplicate in '${sc.code}'. Store len(course.students) in 'roster_count'.`);
+      setCode(`class Course:\n    def __init__(self, title):\n        self.title = title\n        self.students = []\n\n    def enroll(self, name):\n        # TODO: prevent duplicates; return False if already enrolled, else append and return True\n        pass\n\ncourse = Course('${sc.code}')\n${enrollLines}\nroster_count = \nprint(roster_count)`);
+      setExpectedVal(expCount);
+    } else if (testVar === 'tire_check') {
+      const testCases = [
+        { psi: 26, exp: 'Low' },
+        { psi: 29, exp: 'Low' },
+        { psi: 30, exp: 'Normal' },
+        { psi: 33, exp: 'Normal' },
+        { psi: 35, exp: 'Normal' },
+        { psi: 38, exp: 'High' }
+      ];
+      const pick = testCases[Math.floor(Math.random() * testCases.length)];
+      setPrompt(lang === 'es'
+        ? `Implementa tire_status(psi): devuelve 'Low' si psi < 30, 'Normal' si 30 <= psi <= 35, y 'High' si psi > 35. Verifica los límites con assert y guarda tire_status(${pick.psi}) en 'tire_check'.`
+        : `Implement tire_status(psi): return 'Low' if psi < 30, 'Normal' if 30 <= psi <= 35, and 'High' if psi > 35. Verify boundaries with assertions, and store tire_status(${pick.psi}) in 'tire_check'.`);
+      setCode(`def tire_status(psi):\n    # TODO: return 'Low' (<30), 'Normal' (30..35), or 'High' (>35)\n    pass\n\nassert tire_status(29) == 'Low'\nassert tire_status(30) == 'Normal'\nassert tire_status(35) == 'Normal'\nassert tire_status(36) == 'High'\ntire_check = \nprint(tire_check)`);
+      setExpectedVal(pick.exp);
+    } else if (testVar === 'seq_ok') {
+      const pairs = [
+        { prev: 15, curr: 0, exp: 'True' },
+        { prev: 8, curr: 9, exp: 'True' },
+        { prev: 15, curr: 2, exp: 'False' },
+        { prev: 6, curr: 8, exp: 'False' },
+        { prev: 0, curr: 1, exp: 'True' }
+      ];
+      const p = pairs[Math.floor(Math.random() * pairs.length)];
+      setPrompt(lang === 'es'
+        ? `Implementa sequence_ok(previous, current, max_count=16) devolviendo True si current == (previous + 1) % max_count. Verifica los casos con assert y guarda sequence_ok(${p.prev}, ${p.curr}) en 'seq_ok'.`
+        : `Implement sequence_ok(previous, current, max_count=16) returning True if current == (previous + 1) % max_count. Verify cases with assertions and store sequence_ok(${p.prev}, ${p.curr}) in 'seq_ok'.`);
+      setCode(`def sequence_ok(previous, current, max_count=16):\n    # TODO: check if current matches (previous + 1) % max_count\n    pass\n\nassert sequence_ok(14, 15) is True\nassert sequence_ok(15, 0) is True\nassert sequence_ok(15, 2) is False\nseq_ok = \nprint(seq_ok)`);
+      setExpectedVal(p.exp);
+    } else if (testVar === 'vote_rate') {
+      const counties = [
+        { name: 'Wake', votes: 334087, reg: 863740, exp: '38.7' },
+        { name: 'Mecklenburg', votes: 287625, reg: 843869, exp: '34.1' },
+        { name: 'Durham', votes: 112311, reg: 249647, exp: '45.0' },
+        { name: 'Orange', votes: 52515, reg: 112748, exp: '46.6' },
+        { name: 'Chatham', votes: 31200, reg: 60000, exp: '52.0' }
+      ];
+      const c = counties[Math.floor(Math.random() * counties.length)];
+      setPrompt(lang === 'es'
+        ? `Escribe calc_rate(votes, registered) devolviendo round((votes / registered) * 100, 1). Verifica calc_rate(500, 1000) == 50.0. Para ${c.name}, guarda calc_rate(${c.votes}, ${c.reg}) en 'vote_rate'.`
+        : `Write calc_rate(votes, registered) returning round((votes / registered) * 100, 1). Assert calc_rate(500, 1000) == 50.0. For ${c.name}, store calc_rate(${c.votes}, ${c.reg}) in 'vote_rate'.`);
+      setCode(`def calc_rate(votes, registered):\n    # TODO: return percentage rate rounded to 1 decimal place\n    pass\n\nassert calc_rate(500, 1000) == 50.0\nvote_rate = \nprint(vote_rate)`);
+      setExpectedVal(c.exp);
+    } else if (testVar === 'residual') {
+      const cases = [
+        { actual: 7.9, mig: 8.0, b0: 0.2, b1: 1.0, exp: -0.3 },
+        { actual: 12.4, mig: 10.0, b0: 0.5, b1: 1.1, exp: 0.9 },
+        { actual: 3.1, mig: 4.0, b0: 0.1, b1: 0.9, exp: -0.6 },
+        { actual: 6.5, mig: 5.0, b0: 0.3, b1: 1.0, exp: 1.2 }
+      ];
+      const rc = cases[Math.floor(Math.random() * cases.length)];
+      setPrompt(lang === 'es'
+        ? `Dado predicted = intercept + slope * migration_rate, escribe calc_residual(actual_growth, migration_rate, intercept, slope) devolviendo round(actual_growth - predicted, 2). Guarda calc_residual(${rc.actual}, ${rc.mig}, ${rc.b0}, ${rc.b1}) en 'residual'.`
+        : `Given predicted = intercept + slope * migration_rate, write calc_residual(actual_growth, migration_rate, intercept, slope) returning round(actual_growth - predicted, 2). Store calc_residual(${rc.actual}, ${rc.mig}, ${rc.b0}, ${rc.b1}) in 'residual'.`);
+      setCode(`def calc_residual(actual_growth, migration_rate, intercept, slope):\n    # TODO: compute predicted = intercept + slope * migration_rate, return round(actual_growth - predicted, 2)\n    pass\n\nassert calc_residual(5.2, 5.0, 0.2, 1.0) == 0.0\nresidual = \nprint(residual)`);
+      setExpectedVal(rc.exp);
+    } else if (testVar === 'collided') {
+      const boxPairs = [
+        { args: '10, 10, 30, 30, 25, 25, 30, 30', exp: 'True' },
+        { args: '0, 0, 20, 20, 25, 25, 20, 20', exp: 'False' },
+        { args: '50, 50, 40, 40, 60, 70, 15, 15', exp: 'True' },
+        { args: '10, 10, 10, 10, 20, 10, 10, 10', exp: 'False' }
+      ];
+      const bp = boxPairs[Math.floor(Math.random() * boxPairs.length)];
+      setPrompt(lang === 'es'
+        ? `Implementa rects_collide(x1, y1, w1, h1, x2, y2, w2, h2) devolviendo True si dos rectángulos AABB se superponen. Guarda rects_collide(${bp.args}) en 'collided'.`
+        : `Implement rects_collide(x1, y1, w1, h1, x2, y2, w2, h2) returning True if two AABB rectangles overlap, else False. Store rects_collide(${bp.args}) in 'collided'.`);
+      setCode(`def rects_collide(x1, y1, w1, h1, x2, y2, w2, h2):\n    # TODO: return True if the two AABB rectangles overlap, else False\n    pass\n\nassert rects_collide(0, 0, 10, 10, 20, 20, 10, 10) is False\nassert rects_collide(0, 0, 10, 10, 5, 5, 10, 10) is True\ncollided = \nprint(collided)`);
+      setExpectedVal(bp.exp);
+    } else if (testVar === 'final_y') {
+      const sims = [
+        { y: 10, vy: 0, g: 2, f: 3, exp: 22 },
+        { y: 20, vy: 0, g: 3, f: 4, exp: 50 },
+        { y: 50, vy: -4, g: 2, f: 4, exp: 54 },
+        { y: 0, vy: 1, g: 2, f: 4, exp: 24 }
+      ];
+      const sim = sims[Math.floor(Math.random() * sims.length)];
+      setPrompt(lang === 'es'
+        ? `Escribe simulate_fall(y, vy, gravity, frames) que repita frames veces: vy += gravity y luego y += vy, devolviendo y. Guarda simulate_fall(${sim.y}, ${sim.vy}, ${sim.g}, ${sim.f}) en 'final_y'.`
+        : `Write simulate_fall(y, vy, gravity, frames) looping frames times: vy += gravity then y += vy, returning y. Store simulate_fall(${sim.y}, ${sim.vy}, ${sim.g}, ${sim.f}) in 'final_y'.`);
+      setCode(`def simulate_fall(y, vy, gravity, frames):\n    # TODO: loop \`frames\` times updating vy += gravity, then y += vy; return y\n    pass\n\nassert simulate_fall(0, 0, 2, 1) == 2\nassert simulate_fall(0, 0, 2, 2) == 6\nfinal_y = \nprint(final_y)`);
+      setExpectedVal(sim.exp);
+    } else if (testVar === 'added_count') {
+      const batches = [
+        { g1: '  Hades  ', g2: '   ', g3: 'Portal', g4: null, exp: 2 },
+        { g1: '  Zelda  ', g2: '  Hollow Knight ', g3: '   ', g4: 'Celeste', exp: 3 },
+        { g1: '   ', g2: '  Stardew Valley  ', g3: '', g4: 'Factorio', exp: 2 }
+      ];
+      const b = batches[Math.floor(Math.random() * batches.length)];
+      const calls = [
+        `add_game(games, '${b.g1}', 'PC', 'Playing')`,
+        `add_game(games, '${b.g2}', 'Switch', 'Want to Play')`,
+        `add_game(games, '${b.g3}', 'PC', 'Finished')`,
+        ...(b.g4 ? [`add_game(games, '${b.g4}', 'PC', 'Playing')`] : [])
+      ].join('\n');
+      setPrompt(lang === 'es'
+        ? `Escribe add_game(games, title, platform, status) que limpie espacios en title, rechace títulos vacíos (False) y agregue los válidos a games (True). Ejecuta las llamadas y guarda len(games) en 'added_count'.`
+        : `Write add_game(games, title, platform, status) stripping whitespace, rejecting empty titles (False), and appending valid dicts to games (True). Run the calls and store len(games) in 'added_count'.`);
+      setCode(`def add_game(games, title, platform, status):\n    # TODO: strip title; reject blanks (return False); else append dict and return True\n    pass\n\ngames = []\n${calls}\nadded_count = \nprint(added_count)`);
+      setExpectedVal(b.exp);
+    } else if (testVar === 'filtered_titles') {
+      const statuses = [
+        { target: 'Playing', exp: "['Hades', 'Zelda']" },
+        { target: 'Finished', exp: "['Portal', 'Celeste']" },
+        { target: 'Want to Play', exp: "['Hollow Knight']" }
+      ];
+      const st = statuses[Math.floor(Math.random() * statuses.length)];
+      setPrompt(lang === 'es'
+        ? `Escribe filter_by_status(games, target_status) devolviendo los títulos cuya clave 'status' sea igual a target_status SIN modificar games. Guarda filter_by_status(games, '${st.target}') en 'filtered_titles'.`
+        : `Write filter_by_status(games, target_status) returning a list of game 'title' strings where g['status'] == target_status WITHOUT modifying games. Store filter_by_status(games, '${st.target}') in 'filtered_titles'.`);
+      setCode(`def filter_by_status(games, target_status):\n    # TODO: return list of titles matching target_status without mutating games\n    pass\n\ngames = [\n    {'title': 'Hades', 'status': 'Playing'},\n    {'title': 'Portal', 'status': 'Finished'},\n    {'title': 'Zelda', 'status': 'Playing'},\n    {'title': 'Celeste', 'status': 'Finished'},\n    {'title': 'Hollow Knight', 'status': 'Want to Play'},\n]\nfiltered_titles = \nassert len(games) == 5, 'Master list must remain intact!'\nprint(filtered_titles)`);
+      setExpectedVal(st.exp);
+    } else if (testVar === 'found_idx') {
+      const searches = [
+        { arr: [2, 5, 9, 14, 21, 30], target: 21, exp: 4 },
+        { arr: [3, 8, 12, 19, 25, 42, 55], target: 12, exp: 2 },
+        { arr: [1, 6, 11, 17, 23, 29], target: 29, exp: 5 },
+        { arr: [4, 9, 15, 22, 31], target: 18, exp: -1 }
+      ];
+      const s = searches[Math.floor(Math.random() * searches.length)];
+      const arrStr = JSON.stringify(s.arr);
+      setPrompt(lang === 'es'
+        ? `Implementa binary_search(nums, target) sobre una lista ordenada devolviendo el índice o -1 si no está. Guarda binary_search(${arrStr}, ${s.target}) en 'found_idx'.`
+        : `Implement binary_search(nums, target) on a sorted list returning the index or -1 if missing. Store binary_search(${arrStr}, ${s.target}) in 'found_idx'.`);
+      setCode(`def binary_search(nums, target):\n    low = 0\n    high = len(nums) - 1\n    # TODO: write while low <= high loop returning mid index if found, else -1\n    return -1\n\nassert binary_search([1, 4, 7, 10, 13], 10) == 3\nassert binary_search([1, 4, 7, 10, 13], 5) == -1\nfound_idx = \nprint(found_idx)`);
+      setExpectedVal(s.exp);
+    } else if (testVar === 'fact_val') {
+      const factCases = [
+        { n: 3, exp: 6 },
+        { n: 5, exp: 120 },
+        { n: 6, exp: 720 },
+        { n: 7, exp: 5040 }
+      ];
+      const fc = factCases[Math.floor(Math.random() * factCases.length)];
+      setPrompt(lang === 'es'
+        ? `Escribe la función recursiva factorial(n) con caso base (n <= 1 -> 1) y paso recursivo (n * factorial(n - 1)). Verifica factorial(0) == 1 y factorial(4) == 24. Guarda factorial(${fc.n}) en 'fact_val'.`
+        : `Write recursive factorial(n) with base case (n <= 1 -> 1) and recursive step (n * factorial(n - 1)). Assert factorial(0) == 1 and factorial(4) == 24. Store factorial(${fc.n}) in 'fact_val'.`);
+      setCode(`def factorial(n):\n    # TODO: write base case (n <= 1 -> return 1) and recursive step (n * factorial(n - 1))\n    pass\n\nassert factorial(0) == 1\nassert factorial(4) == 24\nfact_val = \nprint(fact_val)`);
+      setExpectedVal(fc.exp);
     } else {
       setCode(repData.starter + `\n# Rep #${newCount}`);
     }

@@ -75,6 +75,14 @@ export default function App() {
         }
         localStorage.setItem('p101_curriculum_v3_migrated', 'true');
       }
+      const isMigratedV4 = localStorage.getItem('p101_curriculum_v4_migrated');
+      if (!isMigratedV4) {
+        if (parsed['12-1']) {
+          parsed['18-1'] = parsed['12-1'];
+          delete parsed['12-1'];
+        }
+        localStorage.setItem('p101_curriculum_v4_migrated', 'true');
+      }
       localStorage.setItem('py_completed_sections', JSON.stringify(parsed));
       return parsed;
     } catch {
@@ -104,6 +112,14 @@ export default function App() {
           parsed['12-1'] = parsed['11-1'];
           delete parsed['11-1'];
         }
+      }
+      const isReviewMigratedV4 = localStorage.getItem('p101_review_v4_migrated');
+      if (!isReviewMigratedV4) {
+        if (parsed['12-1']) {
+          parsed['18-1'] = parsed['12-1'];
+          delete parsed['12-1'];
+        }
+        localStorage.setItem('p101_review_v4_migrated', 'true');
       }
       localStorage.setItem('py_review_queue', JSON.stringify(parsed));
       return parsed;

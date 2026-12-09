@@ -23,8 +23,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: '01_Variables_and_Data_Types.ipynb'
     },
     gaddis: {
-      en: 'Chapter 2 (Sections 2.4, 2.7, 2.8)',
-      es: 'Capítulo 2 (Secciones 2.4, 2.7, 2.8)'
+      en: 'Chapter 2 (Sections 2.5, 2.7, 2.8, 2.10) & Ch 8 (8.3)',
+      es: 'Capítulo 2 (Secciones 2.5, 2.7, 2.8, 2.10) y Cap 8 (8.3)'
     },
     concepts: {
       en: 'RAM memory pointers, primitive types, int/float conversions, string immutability, f-strings, traceback debugging forensics.',
@@ -42,8 +42,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Module2.1_Intro_to_Lists.ipynb'
     },
     gaddis: {
-      en: 'Chapter 7 (Sections 7.1 – 7.4)',
-      es: 'Capítulo 7 (Secciones 7.1 – 7.4)'
+      en: 'Chapter 7 (Sections 7.1, 7.2, 7.5)',
+      es: 'Capítulo 7 (Secciones 7.1, 7.2, 7.5)'
     },
     concepts: {
       en: '0-based & negative indexing, append vs insert, len(), del vs pop vs remove, sort() vs sorted(), dynamic over-allocation.',
@@ -61,8 +61,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Module2.2_Working_with_Lists.ipynb'
     },
     gaddis: {
-      en: 'Chapter 4 (4.2, 4.3) & Chapter 7 (7.5, 7.7, 7.10)',
-      es: 'Capítulo 4 (4.2, 4.3) y Cap 7 (7.5, 7.7, 7.10)'
+      en: 'Chapter 4 (4.3, 4.4) & Chapter 7 (7.3, 7.6, 7.10)',
+      es: 'Capítulo 4 (4.3, 4.4) y Cap 7 (7.3, 7.6, 7.10)'
     },
     concepts: {
       en: 'Count-controlled loops, range(), running accumulators, shallow copy protection ([:], .copy()), memory aliasing trap, immutable tuples.',
@@ -80,8 +80,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Module3.1_If_Statements.ipynb'
     },
     gaddis: {
-      en: 'Chapter 3 (Sections 3.1, 3.3, 3.5)',
-      es: 'Capítulo 3 (Secciones 3.1, 3.3, 3.5)'
+      en: 'Chapter 3 (Sections 3.1, 3.2, 3.4, 3.5, 3.6) & Ch 7 (7.4)',
+      es: 'Capítulo 3 (Secciones 3.1, 3.2, 3.4, 3.5, 3.6) y Cap 7 (7.4)'
     },
     concepts: {
       en: 'Relational operators, in / not in membership, and / or / not logic, short-circuit boolean evaluation, elif fallback chains.',
@@ -118,8 +118,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Module4.1_While_Loops & 4.2_workshop.ipynb'
     },
     gaddis: {
-      en: 'Chapter 4 (4.1, 4.3, 4.4) & Chapter 7 Workshop',
-      es: 'Capítulo 4 (4.1, 4.3, 4.4) y Taller del Cap 7'
+      en: 'Chapter 4 (4.2, 4.4, 4.5, 4.6, 4.8) & Ch 7 (7.7)',
+      es: 'Capítulo 4 (4.2, 4.4, 4.5, 4.6, 4.8) y Cap 7 (7.7)'
     },
     concepts: {
       en: 'Condition-controlled pretest loops, sentinel values (\'quit\'), state flags, modulo operator %, nested data structures (lists of dicts).',
@@ -137,8 +137,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Module5.1_Function1 & 5.2_Function2.ipynb'
     },
     gaddis: {
-      en: 'Chapter 5 (Sections 5.1, 5.2, 5.5, 5.7, 5.8)',
-      es: 'Capítulo 5 (Secciones 5.1, 5.2, 5.5, 5.7, 5.8)'
+      en: 'Chapter 5 (Sections 5.1, 5.2, 5.4, 5.5, 5.8) & Ch 7 (7.7)',
+      es: 'Capítulo 5 (Secciones 5.1, 5.2, 5.4, 5.5, 5.8) y Cap 7 (7.7)'
     },
     concepts: {
       en: 'def keyword, parameters vs arguments, return vs print, caller stack frames, protecting lists with slices, *args and **kwargs.',
@@ -156,8 +156,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Lecture_Module6.1_Class1.ipynb'
     },
     gaddis: {
-      en: 'Chapter 10 (Sections 10.1, 10.2, 10.3)',
-      es: 'Capítulo 10 (Secciones 10.1, 10.2, 10.3)'
+      en: 'Chapter 10 (Sections 10.1 – 10.4)',
+      es: 'Capítulo 10 (Secciones 10.1 – 10.4)'
     },
     concepts: {
       en: 'Blueprint vs object, attributes as state, methods as behavior, __init__, self instance pointer, independent heap state, boundary clamping (min/max).',
@@ -175,8 +175,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Lecture_Module6.2_Class2.ipynb'
     },
     gaddis: {
-      en: 'Chapter 11 (Sections 11.1, 11.2, 11.3)',
-      es: 'Capítulo 11 (Secciones 11.1, 11.2, 11.3)'
+      en: 'Chapter 11 (Sections 11.1, 11.2) & Ch 10 (10.4)',
+      es: 'Capítulo 11 (Secciones 11.1, 11.2) y Cap 10 (10.4)'
     },
     concepts: {
       en: 'Subclass inheritance, super().__init__ delegation, method overriding, polymorphism, IS-A vs HAS-A architecture, object aggregation & composition.',
@@ -194,8 +194,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Lecture_Module7.1 & Lecture_Module7.2.ipynb'
     },
     gaddis: {
-      en: 'Chapter 6 (Sections 6.1, 6.2, 6.4) & Chapter 10',
-      es: 'Capítulo 6 (Secciones 6.1, 6.2, 6.4) y Capítulo 10'
+      en: 'Chapter 6 (Sections 6.1 – 6.5) & Ch 9 (9.3)',
+      es: 'Capítulo 6 (Secciones 6.1 – 6.5) y Cap 9 (9.3)'
     },
     concepts: {
       en: 'Disk persistence, with open() context manager, r/w/a modes, rstrip(), multi-file batch processing, FileNotFoundError & ValueError recovery with else/finally, json.dump/load structured storage, and modular refactoring.',
@@ -213,8 +213,8 @@ const CURRICULUM_SYNTHESIS_DATA = [
       source: 'Lecture_Module8.1_Testing.ipynb'
     },
     gaddis: {
-      en: 'Chapter 5 (Sec 5.9), Chapter 10 (Sec 10.3) & Python Crash Course Ch 11',
-      es: 'Capítulo 5 (Sec 5.9), Capítulo 10 (Sec 10.3) y Python Crash Course Cap 11'
+      en: 'Chapter 5 (5.3, 5.8), Ch 10 (10.3) & Python Crash Course Ch 11',
+      es: 'Capítulo 5 (5.3, 5.8), Cap 10 (10.3) y Python Crash Course Cap 11'
     },
     concepts: {
       en: 'Expected vs actual results, boundary/edge cases, automated checks with assert, test discovery with pytest, testing class state mutations, and refactoring guardrails ("Code is a claim. A test is evidence.").',
@@ -227,13 +227,127 @@ const CURRICULUM_SYNTHESIS_DATA = [
   },
   {
     module: {
+      en: 'Module 9.1 & 9.2: How Python Really Works & Program Design',
+      es: 'Módulo 9.1 y 9.2: Cómo Funciona Python Realmente y Diseño de Programas',
+      source: 'Lecture_Module9.1_Review1 & 9.2_Review2.ipynb'
+    },
+    gaddis: {
+      en: 'Ch 2 (2.1), Ch 5 (5.1, 5.3, 5.4), Ch 7 (7.2, 7.6) & Ch 10 (10.4)',
+      es: 'Cap 2 (2.1), Cap 5 (5.1, 5.3, 5.4), Cap 7 (7.2, 7.6) y Cap 10 (10.4)'
+    },
+    concepts: {
+      en: 'Name-to-object binding, mutability vs reassignment, aliasing vs .copy(), == vs is / is None, algorithm before syntax, decomposition, abstraction, separation of concerns, and requirements-to-tests.',
+      es: 'Vínculo nombre-objeto, mutabilidad vs reasignación, alias vs .copy(), == vs is / is None, algoritmo antes que sintaxis, descomposición, abstracción, separación de responsabilidades y requisitos a pruebas.'
+    },
+    analogy: {
+      en: 'Shared Google Doc link (alias) vs File → Make a Copy (independent clone); restaurant kitchen stations (decomposition) behind a clean menu (abstraction).',
+      es: 'Enlace compartido de Google Doc (alias) frente a Hacer una Copia (clon independiente); estaciones de cocina (descomposición) detrás de un menú limpio (abstracción).'
+    }
+  },
+  {
+    module: {
+      en: 'Module 10.1 & 10.2: Automotive Test Automation & CAN Validation',
+      es: 'Módulo 10.1 y 10.2: Automatización de Pruebas Automotrices y Validación CAN',
+      source: 'Lecture_Module10.1_test_auto & 10.2_validation.ipynb'
+    },
+    gaddis: {
+      en: 'Chapter 3 (3.4–3.6), Ch 4 (4.6), Ch 6 (6.4–6.5) & Automotive HIL',
+      es: 'Capítulo 3 (3.4–3.6), Cap 4 (4.6), Cap 6 (6.4–6.5) y HIL Automotriz'
+    },
+    concepts: {
+      en: 'Vehicle safety Boolean rules, boundary value analysis, @pytest.mark.parametrize, ECU/CAN bus arbitration, DBC decoding, timeouts, median outlier detection, frozen sensors, modulo-16 rolling counters, fault injection, and HIL.',
+      es: 'Reglas booleanas de seguridad vehicular, análisis de límites, @pytest.mark.parametrize, arbitraje de bus CAN/ECU, decodificación DBC, timeouts, atípicos con mediana, sensores congelados, contadores módulo 16, inyección de fallas y HIL.'
+    },
+    analogy: {
+      en: 'Hospital intercom where Code Blue (lowest CAN ID 0x080) overrides cafeteria announcements (0x500), with sequential 0–15 stamps exposing dropped messages.',
+      es: 'Intercomunicador hospitalario donde Código Azul (ID CAN 0x080) interrumpe avisos de cafetería (0x500), con sellos 0–15 que delatan mensajes perdidos.'
+    }
+  },
+  {
+    module: {
+      en: 'Module 11.1 & 11.2: Data Analytics, Visualization & NC Population Lab',
+      es: 'Módulo 11.1 y 11.2: Analítica de Datos, Visualización y Laboratorio de Población NC',
+      source: 'Lecture_Module11.1 & 11.2_Analytics_Viz.ipynb (NC OSBM)'
+    },
+    gaddis: {
+      en: 'Chapter 4 (Sec 4.7) & Chapter 7 (Sections 7.7, 7.9, 7.11)',
+      es: 'Capítulo 4 (Sec 4.7) y Capítulo 7 (Secciones 7.7, 7.9, 7.11)'
+    },
+    concepts: {
+      en: 'Seven analytical lenses (segments, joins, counts vs rates, sample size, trend vs noise, efficiency, rare-event error costs), nested loops, comparable demographic rates, quadrant analysis, simple linear regression, residuals, and estimates vs projections.',
+      es: 'Siete lentes analíticas (segmentos, uniones, conteos vs tasas, muestra, tendencia vs ruido, eficiencia y eventos raros), bucles anidados, tasas comparables, cuadrantes, regresión lineal, residuos y estimaciones vs proyecciones.'
+    },
+    analogy: {
+      en: 'Basketball volume vs shooting efficiency; movie theater row/seat grid (nested loop); trend ruler exposing outlier counties via residuals.',
+      es: 'Volumen vs eficiencia de tiro en baloncesto; cuadrícula de filas y asientos de cine (bucle anidado); regla de tendencia revelando excepciones con residuos.'
+    }
+  },
+  {
+    module: {
+      en: 'Module 12.1 & 12.2: Game Development (Game Loops, Physics & Mechanics)',
+      es: 'Módulo 12.1 y 12.2: Desarrollo de Juegos (Bucle, Física y Mecánicas)',
+      source: 'Lecture_Module12.1 & 12.2_Game_Dev.docx (Pygame)'
+    },
+    gaddis: {
+      en: 'Chapter 3 (3.4, 3.5), Chapter 4 (4.2, 4.4) & Ch 10 (10.2)',
+      es: 'Capítulo 3 (3.4, 3.5), Capítulo 4 (4.2, 4.4) y Cap 10 (10.2)'
+    },
+    concepts: {
+      en: 'Universal game loop (INPUT → UPDATE → RULES/COLLISION → DRAW → REPEAT), game state, FPS timing (clock.tick), AABB Rect collision (colliderect), wall bounce, lives & game-over rules, dynamic difficulty, and gravity physics (vy += gravity; y += vy).',
+      es: 'Bucle de juego universal (ENTRADA → ACTUALIZACIÓN → REGLAS/COLISIÓN → DIBUJO), estado, FPS (clock.tick), colisión AABB (colliderect), rebote, vidas y game over, dificultad dinámica y física de gravedad.'
+    },
+    analogy: {
+      en: 'Animated flipbook running at 60 pages per second (FPS); tossing a ball upward where gravity smoothly decelerates and accelerates velocity.',
+      es: 'Folioscopio animado a 60 páginas por segundo (FPS); lanzar una pelota al aire donde la gravedad frena la subida y acelera la caída.'
+    }
+  },
+  {
+    module: {
+      en: 'Module 13.1 & 13.2: Software Development (Event-Driven GUIs & Full CRUD)',
+      es: 'Módulo 13.1 y 13.2: Desarrollo de Software (GUIs Orientadas a Eventos y CRUD)',
+      source: 'Lecture_Module13.1 & 13.2_software_dev.docx (Tkinter)'
+    },
+    gaddis: {
+      en: 'Chapter 13 (Sections 13.1 – 13.9)',
+      es: 'Capítulo 13 (Secciones 13.1 – 13.9)'
+    },
+    concepts: {
+      en: 'Event-driven GUI architecture (event → callback → state → UI), Tkinter widgets & mainloop(), complete CRUD (Create, Read, Update, Delete), curselection() guards, non-destructive search/filtering, AI review discipline, and class-based app scaling.',
+      es: 'Arquitectura GUI orientada a eventos (evento → callback → estado → UI), widgets Tkinter y mainloop(), CRUD completo, guardas curselection(), filtrado no destructivo, revisión crítica de IA y escalado con clases.'
+    },
+    analogy: {
+      en: 'Table call button triggering a restaurant server (event → callback); colored filter glasses changing what you see on a bookshelf without removing books from the shelf (non-destructive filter).',
+      es: 'Timbre de mesa que llama al mesero (evento → callback); gafas de filtro que cambian lo que ves en un librero sin quitar ningún libro del estante (filtrado no destructivo).'
+    }
+  },
+  {
+    module: {
+      en: 'Module 14.1: Introduction to Algorithms (Search, Sort, Big-O & Recursion)',
+      es: 'Módulo 14.1: Introducción a Algoritmos (Búsqueda, Ordenamiento, Big-O y Recursión)',
+      source: 'Lecture_Module14.1_Algorithm.ipynb'
+    },
+    gaddis: {
+      en: 'Chapter 7 (7.4, 7.7) & Chapter 12 (Sections 12.1 – 12.3)',
+      es: 'Capítulo 7 (7.4, 7.7) y Capítulo 12 (Secciones 12.1 – 12.3)'
+    },
+    concepts: {
+      en: 'Linear vs Binary Search on sorted data, Bubble Sort vs Selection Sort, step counting & Big-O growth intuition (O(1), O(log n), O(n), O(n²)), and Recursion vs Iteration (base case, recursive step, call stack).',
+      es: 'Búsqueda Lineal vs Binaria en datos ordenados, Ordenamiento Burbuja vs Selección, conteo de pasos e intuición Big-O (O(1), O(log n), O(n), O(n²)), y Recursión vs Iteración (caso base, paso recursivo, pila).'
+    },
+    analogy: {
+      en: 'Opening a 1,000-page dictionary in the middle to discard 500 pages per step (Binary Search); Russian nesting dolls shrinking toward the solid center doll (Base Case).',
+      es: 'Abrir un diccionario de 1,000 páginas por la mitad descartando 500 páginas cada vez (Búsqueda Binaria); muñecas rusas reduciéndose hasta la pieza central (Caso Base).'
+    }
+  },
+  {
+    module: {
       en: 'Extended Track: Database Programming with SQLite',
       es: 'Pista Extendida: Programación de Bases de Datos con SQLite',
       source: 'Extended Engineering Track'
     },
     gaddis: {
-      en: 'Chapter 14 (Sections 14.1, 14.2, 14.4)',
-      es: 'Capítulo 14 (Secciones 14.1, 14.2, 14.4)'
+      en: 'Chapter 14 (Sections 14.1 – 14.6 & 14.10)',
+      es: 'Capítulo 14 (Secciones 14.1 – 14.6 y 14.10)'
     },
     concepts: {
       en: 'Relational tables, sqlite3 cursor execution, transaction commits, parameterized queries with ? placeholders preventing SQL injection.',
@@ -456,8 +570,8 @@ Full Paper: https://github.com/Reign3418/P101/blob/main/WHITE_PAPER.md
                 </h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   {isEs
-                    ? 'Los cursos introductorios de informática (CS1) enfrentan altas tasas de fricción cognitiva. Los estudiantes adultos, quienes cambian de carrera y los veteranos militares que regresan al aula a menudo no fallan por falta de aptitud, sino por sobrecarga de herramientas complejas (terminales, entornos virtuales) y falta de modelos mentales físicos sobre la memoria RAM. P101 sintetiza los 14 cuadernos de clase de la Prof. Jade Cao en Central Carolina Community College (CCCC) con el libro de texto de Tony Gaddis (Starting Out with Python, 6.ª Ed.), ejecutando Python 3.12 directamente en el navegador con 0 telemetría y 0 almacenamiento remoto.'
-                    : 'Introductory computer science (CS1) courses face notoriously high attrition and cognitive friction. Adult learners, career switchers, and military veterans transitioning to civilian engineering frequently struggle not with logical aptitude, but with syntactic overload, ambiguous mental models of computer memory (RAM), and extraneous tooling friction. P101 bridges Prof. Jade Cao’s 14 classroom lecture notebooks at Central Carolina Community College (CCCC) with Tony Gaddis’s Starting Out with Python (6th Edition) textbook, running Python 3.12 entirely in the browser with zero telemetry and zero server data retention.'}
+                    ? 'Los cursos introductorios de informática (CS1) enfrentan altas tasas de fricción cognitiva. Los estudiantes adultos, quienes cambian de carrera y los veteranos militares que regresan al aula a menudo no fallan por falta de aptitud, sino por sobrecarga de herramientas complejas (terminales, entornos virtuales) y falta de modelos mentales físicos sobre la memoria RAM. P101 sintetiza los 25 módulos y guías de clase (Módulos 1.0–14.1) de la Prof. Jade Cao en Central Carolina Community College (CCCC) con el libro de texto de Tony Gaddis (Starting Out with Python, 6.ª Ed.), ejecutando Python 3.12 directamente en el navegador con 0 telemetría y 0 almacenamiento remoto.'
+                    : 'Introductory computer science (CS1) courses face notoriously high attrition and cognitive friction. Adult learners, career switchers, and military veterans transitioning to civilian engineering frequently struggle not with logical aptitude, but with syntactic overload, ambiguous mental models of computer memory (RAM), and extraneous tooling friction. P101 bridges Prof. Jade Cao’s full 25 classroom lecture modules and lab guides (Modules 1.0–14.1) at Central Carolina Community College (CCCC) with Tony Gaddis’s Starting Out with Python (6th Edition) textbook, running Python 3.12 entirely in the browser with zero telemetry and zero server data retention.'}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[11px] font-mono">
                   <div className="p-2 rounded-lg bg-slate-950/60 border border-slate-800 text-center">

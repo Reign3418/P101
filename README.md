@@ -1,7 +1,7 @@
 # P101 — Python Mastery Portal
 
 > Built for Prof. Jade Cao's Python course at Central Carolina Community College (CCCC).  
-> Bridges her lecture notebooks (Modules 1.0–8.1) with Tony Gaddis's *Starting Out with Python* (6th Ed.) & *Python Crash Course*.
+> Bridges her full lecture series (Modules 1.0–14.1) with Tony Gaddis's *Starting Out with Python* (6th Ed.) & *Python Crash Course*.
 
 **Live site → https://reign3418.github.io/P101/**
 
@@ -15,8 +15,8 @@ P101 is a bilingual (English / Spanish) Python learning portal that runs 100% in
 
 ## Features
 
-### 📚 Curriculum Modules 1–8 & Capstone (12 Chapters)
-Structured learning modules aligned to Prof. Cao's lectures, the Gaddis textbook, and modern test-driven engineering:
+### 📚 Full Curriculum Modules 1–14 & Capstone (18 Chapters, 37 Sections)
+Structured learning modules aligned to Prof. Cao's entire semester sequence, the Gaddis textbook, and modern engineering tracks:
 
 | Module Code | Portal Ch | Topic |
 |-------------|-----------|-------|
@@ -31,7 +31,13 @@ Structured learning modules aligned to Prof. Cao's lectures, the Gaddis textbook
 | Module 6.2 | 9 | Classes, Part 2: Connecting Classes (Inheritance & Composition) |
 | Module 7.1 & 7.2 | 10 | Files, Robust Programs & JSON Persistence (Gaddis Ch 6) |
 | Module 8.1 | 11 | Testing Your Code (assert, pytest, & Behavior) |
-| Extended Ch 14 | 12 | Database Programming with SQLite & Parameterized Queries |
+| Module 9.1 & 9.2 | 12 | How Python Really Works & Program Design (References, Mutability, Decomposition) |
+| Module 10.1 & 10.2 | 13 | Automotive Test Automation & CAN Validation (pytest, DBC, Plausibility, HIL) |
+| Module 11.1 & 11.2 | 14 | Data Analytics, Visualization & NC Population Lab (Seven Lenses, Regression) |
+| Module 12.1 & 12.2 | 15 | Game Development: Game Loops, Physics & Mechanics (Pygame, AABB, Gravity) |
+| Module 13.1 & 13.2 | 16 | Software Development: Event-Driven GUIs & Full CRUD (Tkinter, Non-Destructive Filter) |
+| Module 14.1 | 17 | Introduction to Algorithms: Search, Sort, Big-O & Recursion |
+| Extended Ch 14 | 18 | Database Programming with SQLite & Parameterized Queries |
 
 Each section includes:
 - **💡 The Why** — pedagogical explanation with real-world analogies, RAM trace, and CPython internals
@@ -88,7 +94,7 @@ Each section includes:
 
 ## Citations
 
-**Cao, Jade.** Python Programming Lecture Notebooks (Modules 1.0–8.1). Central Carolina Community College (CCCC).
+**Cao, Jade.** Python Programming Lecture Modules & Lab Guides (Modules 1.0–14.1). Central Carolina Community College (CCCC).
 
 **Gaddis, Tony.** *Starting Out with Python.* 6th ed., Pearson, 2024.
 

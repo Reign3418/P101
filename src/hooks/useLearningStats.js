@@ -32,6 +32,15 @@ export function useLearningStats(activeChapterNum) {
           }
           localStorage.setItem('p101_stats_v3_migrated', 'true');
         }
+        const isMigratedV4 = localStorage.getItem('p101_stats_v4_migrated');
+        if (!isMigratedV4 && parsed.modules) {
+          if (parsed.modules['12']) {
+            parsed.modules['18'] = parsed.modules['12'];
+            delete parsed.modules['12'];
+            localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(parsed));
+          }
+          localStorage.setItem('p101_stats_v4_migrated', 'true');
+        }
         return parsed;
       }
     } catch (e) {

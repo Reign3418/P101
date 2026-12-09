@@ -51,7 +51,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "¡Olvidar que las variables en Python distinguen mayúsculas y minúsculas: `Score` y `score` son dos ranuras de memoria completamente diferentes!",
         "book_ref": {
           "gaddis_chapter": 2,
-          "gaddis_section": "Section 2.7",
+          "gaddis_section": "Sections 2.5 & 2.7",
           "title": "Variables and Assignment Statements",
           "explanation": "Gaddis explains that in Python, a variable is not a physical container—it is a name that references an object created in computer memory (RAM). When an assignment statement executes, Python evaluates the expression on the right-hand side first, allocates memory for the value, and binds the variable name on the left to that address.",
           "explanation_es": "Gaddis explica que en Python una variable no es un contenedor físico, sino un nombre que hace referencia a un objeto creado en la memoria RAM. Al ejecutarse una asignación, Python primero evalúa la expresión del lado derecho, reserva memoria para el valor y vincula el nombre de la variable de la izquierda a esa dirección."
@@ -119,7 +119,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "¡Las cadenas en Python son inmutables! Llamar a `name.strip()` NO modifica `name` a menos que lo reasignes: `name = name.strip()`.",
         "book_ref": {
           "gaddis_chapter": 2,
-          "gaddis_section": "Sections 2.4 & 2.8",
+          "gaddis_section": "Sections 2.8, 2.10 & Ch 8 (Section 8.3)",
           "title": "String Literals, Formatting & Immutability",
           "explanation": "Gaddis emphasizes that strings are immutable sequences of characters. Methods like .strip(), .lower(), or .title() never alter the original string in place—they construct and return a brand-new string in memory. If you do not assign the returned string back to a variable, the cleaned version is immediately garbage-collected.",
           "explanation_es": "Gaddis enfatiza que las cadenas de texto son secuencias inmutables de caracteres. Métodos como .strip(), .lower() o .title() nunca modifican la cadena original; crean y devuelven una cadena totalmente nueva en RAM. Si no reasignas el resultado a una variable, la versión limpia se descarta inmediatamente."
@@ -199,7 +199,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "IndexError: intentar acceder a un índice igual a len(lista). Para una lista de 3 elementos, los índices válidos son 0, 1, 2. ¡El índice 3 provoca un error fatal!",
         "book_ref": {
           "gaddis_chapter": 7,
-          "gaddis_section": "Sections 7.1 & 7.2",
+          "gaddis_section": "Sections 7.1, 7.2 & 7.5",
           "title": "Introduction to Lists & Indexing",
           "explanation": "Gaddis introduces lists as mutable, dynamic sequences. Unlike static arrays in other languages, Python lists automatically resize in RAM. Gaddis details zero-based indexing (0 to len-1) and negative indexing (-1 to -len), showing how Python computes the target element's memory offset.",
           "explanation_es": "Gaddis presenta las listas como secuencias dinámicas y mutables. A diferencia de los arreglos estáticos en otros lenguajes, las listas en Python se redimensionan automáticamente en la RAM. Detalla la indexación desde cero (0 a len-1) y la negativa (-1 a -len), mostrando cómo calcula el desplazamiento en memoria."
@@ -267,7 +267,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Escribir `mi_lista = mi_lista.sort()`. `sort()` modifica la lista directamente y retorna `None`, ¡por lo que `mi_lista` se convierte en `None`!",
         "book_ref": {
           "gaddis_chapter": 7,
-          "gaddis_section": "Sections 7.3 & 7.4",
+          "gaddis_section": "Section 7.5",
           "title": "List Methods: del, pop, remove, and In-Place Sorting",
           "explanation": "Gaddis outlines the vital behavioral differences between removal operations: 'del list[i]' removes an element by index without returning it; 'list.pop(i)' removes and hands the value back to your program; 'list.remove(val)' searches for the first occurrence of a value. Furthermore, .sort() modifies the list in place and returns None.",
           "explanation_es": "Gaddis detalla las diferencias cruciales entre las operaciones de eliminación: 'del lista[i]' elimina por índice sin devolver nada; 'lista.pop(i)' extrae el elemento y te lo entrega; 'lista.remove(valor)' busca la primera coincidencia. Además, .sort() ordena la lista directamente y retorna None."
@@ -347,7 +347,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Errores de indentación: Python utiliza los espacios en blanco para saber qué líneas están dentro del bucle y cuál se ejecuta al terminar.",
         "book_ref": {
           "gaddis_chapter": 4,
-          "gaddis_section": "Sections 4.2 & 4.3",
+          "gaddis_section": "Sections 4.3 & 4.4",
           "title": "The for Loop: A Count-Controlled Loop",
           "explanation": "Gaddis teaches the for loop as an iterative mechanism designed to traverse sequences. The range(start, stop, step) function generates a series of integer values on demand, stopping strictly *before* reaching the stop value.",
           "explanation_es": "Gaddis enseña el bucle for como un mecanismo de iteración diseñado para recorrer secuencias. La función range(inicio, fin, paso) genera una serie de enteros bajo demanda, deteniéndose estrictamente *antes* de alcanzar el valor final."
@@ -415,7 +415,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Escribir `b = a` y modificar `b`, lo cual altera en secreto a `a` porque ambos apuntan a la misma dirección de memoria.",
         "book_ref": {
           "gaddis_chapter": 7,
-          "gaddis_section": "Sections 7.5, 7.7, & 7.10",
+          "gaddis_section": "Sections 7.3, 7.6 & 7.10",
           "title": "Slices, Copying Lists, and Tuples",
           "explanation": "Gaddis demonstrates that writing 'b = a' does not create a new list—it creates a second reference to the same list. Mutating 'b' alters 'a'. To make an independent copy, you must use a slice 'a[:]' or 'a.copy()'. Gaddis also introduces Tuples as immutable lists wrapped in parentheses.",
           "explanation_es": "Gaddis demuestra que escribir 'b = a' no crea una lista nueva, sino un segundo puntero a la misma lista. Modificar 'b' altera 'a'. Para una copia independiente, debes usar una rebanada 'a[:]' o 'a.copy()'. También presenta las Tuplas como listas inmutables entre paréntesis."
@@ -495,7 +495,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Usar por accidente un solo `=` dentro del encabezado de un `if` en lugar del comparador `==`.",
         "book_ref": {
           "gaddis_chapter": 3,
-          "gaddis_section": "Sections 3.1 & 3.5",
+          "gaddis_section": "Sections 3.1, 3.5, 3.6 & Ch 7 (Section 7.4)",
           "title": "Boolean Expressions, Relational Operators & Logical Operators",
           "explanation": "Gaddis explains that decision structures rely on boolean expressions that evaluate to either True or False. He warns students against confusing the assignment operator (=) with the equality comparison operator (==), and demonstrates how 'and', 'or', and 'not' combine conditions.",
           "explanation_es": "Gaddis explica que las estructuras de decisión se basan en expresiones booleanas que resultan en True o False. Advierte contra la confusión entre el operador de asignación (=) y el comparador de igualdad (==), y muestra cómo 'and', 'or' y 'not' combinan condiciones."
@@ -563,7 +563,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Usar múltiples sentencias `if` independientes en lugar de `elif`, provocando que varias ramas se ejecuten sin desearlo.",
         "book_ref": {
           "gaddis_chapter": 3,
-          "gaddis_section": "Section 3.3",
+          "gaddis_section": "Sections 3.2 & 3.4",
           "title": "The if-elif-else Statement",
           "explanation": "Gaddis details the if-elif-else ladder as a chain of mutually exclusive tests. The conditions are evaluated sequentially from top to bottom. As soon as one condition evaluates to True, its block runs, and Python immediately jumps past the end of the entire structure.",
           "explanation_es": "Gaddis detalla la estructura if-elif-else como una cadena de pruebas mutuamente excluyentes. Las condiciones se evalúan de arriba a abajo. Tan pronto como una resulta True, se ejecuta su bloque y Python salta inmediatamente al final de toda la estructura."
@@ -791,7 +791,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Olvidar actualizar la condición del bucle, creando un bucle infinito que congela el procesador.",
         "book_ref": {
           "gaddis_chapter": 4,
-          "gaddis_section": "Sections 4.1 & 4.4",
+          "gaddis_section": "Sections 4.2, 4.5, 4.6 & 4.8",
           "title": "The while Loop, Sentinels & User Input Validation",
           "explanation": "Gaddis teaches the while loop as a condition-controlled pretest loop: the condition is tested *before* every iteration. If initially False, the body never executes. Gaddis details sentinel values (special values like 'quit' or -1 that signal end-of-data).",
           "explanation_es": "Gaddis enseña el bucle while como un ciclo de prueba previa controlado por condición: la condición se evalúa *antes* de cada ciclo. Si es False de entrada, nunca se ejecuta. Detalla los valores centinela (valores especiales como 'quit' o -1 que señalan el fin de la captura)."
@@ -822,17 +822,17 @@ export const CHAPTERS_DATA = [
         "title": "Problem-Solving Workshop: Integrated Data Structures",
         "why": "Real applications combine tools: a list of dictionaries, updated in a while loop, totaled with an accumulator. This is Prof. Cao's workshop pattern.",
         "concept": "List of dicts: `cart = [{'name': 'Milk', 'price': 3.50}]`. Accumulate totals by looping through the records. Separate data collection from display.",
-        "code": "cart = [{'item': 'Apples', 'price': 4.50}, {'item': 'Bread', 'price': 2.75}]\ntotal = sum(i['price'] for i in cart)\nprint(f'Items purchased: {len(cart)}, Total: ${total:.2f}')",
+        "code": "cart = [{'item': 'Apples', 'price': 4.50}, {'item': 'Bread', 'price': 2.75}]\ntotal = 0.0\nfor item in cart:\n    total += item['price']\nprint(f'Items purchased: {len(cart)}, Total: ${total:.2f}')",
         "expected_output": "Items purchased: 2, Total: $7.25",
         "pitfall": "Trying to sum dictionaries directly: `sum(cart)` raises TypeError because Python cannot add dictionaries. Extract the numeric field!",
         "rep": {
           "title": "Road Trip Stops Accumulator Rep",
-          "prompt": "Given stops = [{'city': 'Raleigh', 'miles': 120}, {'city': 'Richmond', 'miles': 140}], calculate total_miles = sum(s['miles'] for s in stops).",
-          "starter": "stops = [{'city': 'Raleigh', 'miles': 120}, {'city': 'Richmond', 'miles': 140}]\n# TODO: sum all 'miles' values from stops into total_miles\ntotal_miles = \nprint(total_miles)",
+          "prompt": "Given stops = [{'city': 'Raleigh', 'miles': 120}, {'city': 'Richmond', 'miles': 140}], loop over stops with a for loop and accumulate each stop['miles'] into 'total_miles'.",
+          "starter": "stops = [{'city': 'Raleigh', 'miles': 120}, {'city': 'Richmond', 'miles': 140}]\ntotal_miles = 0\n# TODO: write a for loop that adds each stop['miles'] to total_miles\n\n\nprint(total_miles)",
           "test_var": "total_miles",
           "expected_val": "260",
           "title_es": "Repetición: Acumulador de Paradas de Viaje",
-          "prompt_es": "Dadas stops = [{'city': 'Raleigh', 'miles': 120}, {'city': 'Richmond', 'miles': 140}], calcula total_miles = sum(s['miles'] for s in stops)."
+          "prompt_es": "Dadas stops = [{'city': 'Raleigh', 'miles': 120}, {'city': 'Richmond', 'miles': 140}], recorre stops con un bucle for y acumula cada stop['miles'] en 'total_miles'."
         },
         "quiz": {
           "question": "If `trip = [{'stop': 'A', 'miles': 50}, {'stop': 'B', 'miles': 70}]`, how do you access the miles of stop B?",
@@ -859,7 +859,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Intentar sumar diccionarios directamente: `sum(carrito)` genera TypeError porque Python no puede sumar diccionarios. ¡Extrae el campo numérico!",
         "book_ref": {
           "gaddis_chapter": 4,
-          "gaddis_section": "Section 4.3 & Chapter 7 Workshop",
+          "gaddis_section": "Sections 4.2, 4.4 & Ch 7 (Section 7.7)",
           "title": "Accumulators, Running Totals & Nested Structures",
           "explanation": "Gaddis details the Accumulator pattern: a variable initialized outside a loop that accumulates values across each iteration. Combining lists with dictionaries forms real-world data records.",
           "explanation_es": "Gaddis detalla el patrón de Acumulador: una variable inicializada fuera del bucle que va sumando valores en cada pasada. Combinar listas con diccionarios forma registros de datos profesionales."
@@ -939,7 +939,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Usar `print()` dentro de una función en vez de `return`. `print()` solo muestra texto en pantalla; ¡`return` entrega el valor para que el programa pueda utilizarlo!",
         "book_ref": {
           "gaddis_chapter": 5,
-          "gaddis_section": "Sections 5.1, 5.2, & 5.5",
+          "gaddis_section": "Sections 5.1, 5.2, 5.5 & 5.8",
           "title": "Defining Functions, Parameters, and Returning Values",
           "explanation": "Gaddis breaks down modular design: dividing a program into small, manageable functions (divide-and-conquer). He explains the crucial difference between void functions (which perform an action like print) and value-returning functions (which compute and return data to the caller).",
           "explanation_es": "Gaddis analiza el diseño modular: dividir un programa en funciones pequeñas y manejables (divide y vencerás). Explica la diferencia crucial entre funciones vacías (que solo muestran cosas con print) y funciones que retornan valores a quien las invocó."
@@ -1007,7 +1007,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Modificar una lista recibida dentro de una función altera involuntariamente los datos originales. Pasa `lista[:]` si necesitas protegerla.",
         "book_ref": {
           "gaddis_chapter": 5,
-          "gaddis_section": "Sections 5.7 & 5.8",
+          "gaddis_section": "Sections 5.4, 5.5, 5.8 & Ch 7 (Section 7.7)",
           "title": "Default Arguments and Passing Arguments by Object Reference",
           "explanation": "Gaddis explains default argument values and positional vs keyword matching. He warns students about passing mutable objects (like lists) into functions, showing how functions can accidentally alter the caller's list in memory.",
           "explanation_es": "Gaddis explica los argumentos por defecto y la coincidencia posicional frente a la de palabra clave. Advierte sobre pasar objetos mutables (como listas) a funciones, demostrando cómo una función puede alterar accidentalmente la lista original del llamador."
@@ -1448,8 +1448,8 @@ export const CHAPTERS_DATA = [
         "concept_es": "La composición representa una relación 'TIENE UN'. En lugar de heredar, una clase crea o almacena referencias a instancias de otras clases como atributos o en listas/diccionarios (ej. `self.battery = Battery(77)` o `self.items.append(book)`).",
         "pitfall_es": "¡Confundir 'ES UN' con 'TIENE UN'! Pregúntate siempre: '¿A es una versión especializada de B?' Si no, usa Composición, no Herencia. Una Batería NO ES un Auto; un Auto TIENE una Batería.",
         "book_ref": {
-          "gaddis_chapter": 11,
-          "gaddis_section": "Sections 11.3 & Chapter 10 (Aggregation)",
+          "gaddis_chapter": 10,
+          "gaddis_section": "Section 10.4 & Ch 11 (Section 11.1)",
           "title": "Object Aggregation & Composition",
           "explanation": "Gaddis details how real-world software architectures compose complex objects out of simpler building blocks (aggregation/composition). Instead of inheritance, an object holds a reference to another object as an instance attribute.",
           "explanation_es": "Gaddis detalla cómo el software del mundo real compone objetos complejos a partir de bloques más simples (agregación/composición). En lugar de herencia, un objeto mantiene una referencia a otro objeto como atributo de instancia."
@@ -1494,17 +1494,17 @@ export const CHAPTERS_DATA = [
         "title": "File I/O and The with Statement",
         "why": "Variables disappear when programs terminate. Files preserve data on disk permanently. The `with` statement guarantees files close cleanly even if crashes occur.",
         "concept": "Modes: 'r' (read), 'w' (overwrite), 'a' (append). Context manager: `with open('data.txt', 'r') as f:`. Clean newlines with `.rstrip('\\n')`.",
-        "code": "lines = ['Python Programming', 'Central Carolina Community College']\nfor line in lines:\n    print(f'Disk record: {line}')",
+        "code": "with open('today_notes.txt', 'w') as f:\n    f.write('Python Programming\\n')\n    f.write('Central Carolina Community College\\n')\n\nwith open('today_notes.txt', 'r') as f:\n    for line in f:\n        print(f'Disk record: {line.rstrip()}')",
         "expected_output": "Disk record: Python Programming\nDisk record: Central Carolina Community College",
         "pitfall": "Opening an existing file in 'w' mode by mistake. Mode 'w' instantly truncates (erases) the file! Use 'a' to append.",
         "rep": {
           "title": "File I/O Line Reader Rep",
-          "prompt": "Use io.BytesIO to simulate reading a binary file. Open raw_bytes = b'data_record\\\\n' with io.BytesIO, read the line, decode it, and strip the newline — store result in 'clean_record'.",
-          "starter": "import io\nraw_bytes = b'data_record\\n'\n# TODO: open raw_bytes with io.BytesIO and read the line, then decode and strip the newline into clean_record\nwith io.BytesIO(raw_bytes) as f:\n    clean_record = \nprint(clean_record)",
+          "prompt": "Write 'data_record\\n' to 'record.txt' (done for you). Now open 'record.txt' in read mode ('r') with a `with open(...)` block, read the line, strip the trailing newline with .rstrip(), and store the result in 'clean_record'.",
+          "starter": "with open('record.txt', 'w') as out_file:\n    out_file.write('data_record\\n')\n\n# TODO: open 'record.txt' in 'r' mode with a with-block, read the line, and strip '\\n' into clean_record\nwith open('record.txt', 'r') as f:\n    clean_record = \nprint(clean_record)",
           "test_var": "clean_record",
           "expected_val": "data_record",
           "title_es": "Repetición: Lector de Línea de Archivo",
-          "prompt_es": "Usa io.BytesIO para simular la lectura de un archivo binario. Abre raw_bytes = b'data_record\\\\n', lee la línea, decodifícala y elimina el salto de línea — guarda en 'clean_record'."
+          "prompt_es": "Ya se escribió 'data_record\\n' en 'record.txt'. Abre 'record.txt' en modo lectura ('r') con `with open(...)`, lee la línea, elimina el salto de línea con .rstrip() y guarda el resultado en 'clean_record'."
         },
         "quiz": {
           "question": "Which file mode adds new content to the end of a file without erasing its existing data?",
@@ -1531,7 +1531,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Abrir un archivo existente en modo 'w' por error. ¡El modo 'w' borra instantáneamente todo el contenido previo! Usa 'a' para agregar al final.",
         "book_ref": {
           "gaddis_chapter": 6,
-          "gaddis_section": "Sections 6.1 & 6.2",
+          "gaddis_section": "Sections 6.1, 6.2 & 6.3",
           "title": "Introduction to File Input and Output",
           "explanation": "Gaddis teaches disk persistence: writing ('w'), appending ('a'), and reading ('r'). He explains buffer flushing, file pointers, and why leaving files open leads to data corruption.",
           "explanation_es": "Gaddis enseña la persistencia en disco: escritura ('w'), anexado ('a') y lectura ('r'). Explica los búferes de memoria, punteros de archivo y por qué dejar archivos abiertos provoca corrupción de datos."
@@ -1599,7 +1599,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Capturar con un `except:` general sin especificar el tipo de error, lo cual oculta errores tipográficos de sintaxis o NameErrors.",
         "book_ref": {
           "gaddis_chapter": 6,
-          "gaddis_section": "Section 6.4",
+          "gaddis_section": "Sections 6.4, 6.5 & Ch 9 (Section 9.3)",
           "title": "Exception Handling: try, except, else, finally",
           "explanation": "Gaddis teaches defensive programming through structured exception handling. Unhandled exceptions trigger traceback crashes. A try-except block intercepts the crash, allowing the program to display friendly feedback or recover gracefully.",
           "explanation_es": "Gaddis enseña programación defensiva mediante el manejo de excepciones. Las excepciones no controladas provocan la caída del programa. Un bloque try-except intercepta el error, permitiendo informar al usuario o recuperarse limpiamente."
@@ -1681,7 +1681,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "Escribir aserciones con paréntesis como `assert(x == 5, 'error')`. ¡En Python `assert` es una sentencia, no una función! La tupla `(False, 'error')` siempre evalúa como Verdadera, impidiendo que la prueba falle.",
         "book_ref": {
           "gaddis_chapter": 5,
-          "gaddis_section": "Section 5.9 & Python Crash Course Ch 11",
+          "gaddis_section": "Sections 5.3, 5.8 & Python Crash Course Ch 11",
           "title": "Driver Testing Functions & The Testing Mindset",
           "explanation": "Gaddis introduces defensive programming and driver functions that systematically verify outputs against specifications. Eric Matthes establishes the modern testing philosophy: comparing expected vs actual outputs and testing edge boundaries.",
           "explanation_es": "Gaddis presenta la programación defensiva y las funciones controladoras que verifican sistemáticamente los resultados. Eric Matthes establece la filosofía de pruebas moderna: comparar lo esperado vs lo real y probar límites críticos."
@@ -1691,7 +1691,7 @@ export const CHAPTERS_DATA = [
           "analogy_es": "Imagina la lista de comprobación previa al vuelo de un piloto de avión. No asume que el combustible o los alerones funcionan porque ayer funcionaron; prueba cada sistema contra los parámetros esperados antes del despegue.",
           "steps": [
             "1. Expected vs Actual: Define what the function MUST return for normal inputs and transition boundaries.",
-            "2. Automated Assertion: Write assert function(input) == expected_value.",
+            "2. Automated Assertion: Write assert is_passing(70) == True.",
             "3. Loud Failure: If code deviates from requirement, AssertionError halts execution instantly with diagnostic evidence."
           ],
           "steps_es": [
@@ -1778,6 +1778,918 @@ export const CHAPTERS_DATA = [
   },
   {
     "num": 12,
+    "code_module": "Module 9.1 & 9.2",
+    "title": "How Python Really Works & Program Design",
+    "icon": "🧠",
+    "prof_source": "Prof. Jade Cao (CCCC) — Lecture_Module9.1_Review1 & 9.2_Review2 / Tony Gaddis (6th Ed.) Ch 5, 7, 10 & 11",
+    "desc": "Upgrading from 'variable is a box' to names, objects, references, mutability, aliasing vs copying, == vs is, plus systematic program design: algorithms before syntax, decomposition, abstraction, and requirements-to-tests.",
+    "title_es": "Módulo 9.1 y 9.2: Cómo Funciona Python Realmente y Diseño de Programas",
+    "desc_es": "Superando el modelo de 'la variable es una caja' hacia nombres, objetos, referencias, mutabilidad, alias vs copias, == vs is, más diseño sistemático: algoritmos antes que sintaxis, descomposición, abstracción y requisitos a pruebas.",
+    "sections": [
+      {
+        "id": "12-1",
+        "num": "12.1",
+        "title": "Names, Objects, Mutability, Aliasing & Identity (== vs is)",
+        "why": "Treating variables like cardboard boxes eventually breaks down when two list names silently mutate each other or a function unexpectedly changes a caller's list. Knowing that variables are names bound to objects in RAM lets you predict every line before you run it.",
+        "concept": "Assignment (`score = 90`) binds a **name** to an **object** in memory. **Immutable** objects (`int`, `float`, `bool`, `str`, `tuple`) cannot change in place—reassignment rebinds the name to a new object. **Mutable** objects (`list`, `dict`, custom class instances) can change in place. `b = a` creates an **alias** (two names pointing to one object); `a.copy()` creates an independent copy. Use `==` to compare **values** and `is` to compare **object identity** (especially `if x is None:`).",
+        "code": "scores = [88, 92]\nalias = scores\nclone = scores.copy()\n\nalias.append(95)\nprint('scores:', scores)\nprint('clone: ', clone)\nprint('scores == clone:', scores == clone)\nprint('alias is scores:', alias is scores)\nprint('clone is scores:', clone is scores)",
+        "expected_output": "scores: [88, 92, 95]\nclone:  [88, 92]\nscores == clone: False\nalias is scores: True\nclone is scores: False",
+        "pitfall": "Writing `backup = scores` thinking you made a safe backup! That creates a second name pointing to the EXACT SAME list in RAM—mutating `scores` also mutates `backup`. Also avoid `==` for `None`; always write `is None` or `is not None`.",
+        "rep": {
+          "title": "Safe Copy vs Aliasing Rep",
+          "prompt": "Write add_bonus(scores, pts) that creates an independent copy of scores (using .copy()), appends pts to the copy, and returns the copy WITHOUT mutating the original list. Given base = [80, 85], store add_bonus(base, 5) in 'safe_copy'.",
+          "starter": "def add_bonus(scores, pts):\n    # TODO: copy scores, append pts to the copy, and return the copy (do not mutate scores!)\n    scores.append(pts)\n    return scores\n\nbase = [80, 85]\nsafe_copy = \nassert base == [80, 85], 'Original list was mutated!'\nassert safe_copy is not base, 'Must return a new list object!'\nprint(safe_copy)",
+          "test_var": "safe_copy",
+          "expected_val": "[80, 85, 5]",
+          "title_es": "Repetición: Copia Segura vs Aliasing",
+          "prompt_es": "Escribe add_bonus(scores, pts) que cree una copia independiente de scores (usando .copy()), agregue pts a la copia y la devuelva SIN mutar la lista original. Dado base = [80, 85], guarda add_bonus(base, 5) en 'safe_copy'."
+        },
+        "quiz": {
+          "question": "If `a = [1, 2]` and `b = a`, followed by `b.append(3)`, what happens to `a` and why?",
+          "options": [
+            "`a` stays `[1, 2]` because `=` always duplicates lists into separate memory slots",
+            "`a` becomes `[1, 2, 3]` because `a` and `b` are two names referencing the exact same mutable list object in RAM",
+            "Python raises a TypeError because lists cannot share references",
+            "`a` becomes `None` once `b` is modified"
+          ],
+          "answer": 1,
+          "explanation": "Assignment in Python never copies objects—it binds another name to the same object reference. Because lists are mutable, calling `b.append(3)` mutates the shared object visible through both `a` and `b`.",
+          "question_es": "Si `a = [1, 2]` y `b = a`, seguido de `b.append(3)`, ¿qué ocurre con `a` y por qué?",
+          "options_es": [
+            "`a` permanece `[1, 2]` porque `=` siempre duplica listas en espacios separados",
+            "`a` cambia a `[1, 2, 3]` porque `a` y `b` son dos nombres que apuntan exactamente al mismo objeto lista mutable en RAM",
+            "Python lanza un TypeError porque las listas no comparten referencias",
+            "`a` se convierte en `None` cuando se modifica `b`"
+          ],
+          "explanation_es": "La asignación en Python nunca copia objetos; vincula otro nombre a la misma referencia. Al ser la lista mutable, `b.append(3)` modifica el objeto compartido visible tanto en `a` como en `b`."
+        },
+        "title_es": "Nombres, Objetos, Mutabilidad, Aliasing e Identidad (== vs is)",
+        "why_es": "Tratar las variables como cajas falla cuando dos listas se modifican mutuamente en silencio o una función altera inesperadamente la lista del llamador. Entender que las variables son nombres enlazados a objetos en RAM te permite predecir cada línea antes de ejecutarla.",
+        "concept_es": "La asignación (`score = 90`) vincula un **nombre** a un **objeto** en memoria. Los objetos **inmutables** (`int`, `float`, `bool`, `str`, `tuple`) no cambian en su sitio: reasignar vincula el nombre a otro objeto. Los **mutables** (`list`, `dict`, instancias) cambian en su sitio. `b = a` crea un **alias** (dos nombres al mismo objeto); `a.copy()` crea una copia independiente. Usa `==` para **igualdad de valor** e `is` para **identidad de objeto** (como `if x is None:`).",
+        "pitfall_es": "¡Escribir `backup = scores` creyendo que hiciste un respaldo! Eso solo crea un segundo nombre apuntando a la MISMA lista en RAM: modificar `scores` también cambia `backup`. Además, usa siempre `is None` en lugar de `== None`.",
+        "book_ref": {
+          "gaddis_chapter": 7,
+          "gaddis_section": "Sections 7.2, 7.6 & 5.4",
+          "title": "Object References, Copying Lists & Variable Scope",
+          "explanation": "Gaddis explains why assigning one list variable to another causes both variables to reference the same list in memory, how to copy lists independently, and how local scope isolates names inside functions while mutable arguments can still be mutated in place.",
+          "explanation_es": "Gaddis explica por qué asignar una variable de lista a otra hace que ambas referencien la misma lista en memoria, cómo copiar listas de forma independiente y cómo el alcance local aísla nombres en funciones mientras los argumentos mutables aún pueden mutarse."
+        },
+        "breakdown": {
+          "analogy": "Think of a shared Google Doc link vs. 'File → Make a Copy'. Sending someone the same link (`alias = scores`) means when they edit the document, your view changes too. Making a copy (`clone = scores.copy()`) gives them an independent file so edits never collide.",
+          "analogy_es": "Piensa en compartir el enlace de un Google Doc frente a 'Archivo → Hacer una copia'. Enviar el mismo enlace (`alias = scores`) significa que si editan el documento, tu vista también cambia. Hacer una copia (`clone = scores.copy()`) crea un archivo independiente sin colisiones.",
+          "steps": [
+            "1. Binding: `scores = [88, 92]` allocates a list object on the heap and attaches the label `scores`.",
+            "2. Aliasing: `alias = scores` attaches a second label to that exact same heap address (`id(alias) == id(scores)`).",
+            "3. Copying: `clone = scores.copy()` allocates a brand-new list object with equal contents (`clone == scores` is True, `clone is scores` is False).",
+            "4. Function Calls: Passing a list passes the object reference—mutating `.append()` affects the caller, while reassigning `items = [...]` only rebinds the local parameter name."
+          ],
+          "steps_es": [
+            "1. Vínculo: `scores = [88, 92]` reserva un objeto lista en el heap y le pega la etiqueta `scores`.",
+            "2. Aliasing: `alias = scores` pega una segunda etiqueta a la misma dirección en RAM (`id(alias) == id(scores)`).",
+            "3. Copia: `clone = scores.copy()` reserva una lista nueva con contenido igual (`clone == scores` es True, `clone is scores` es False).",
+            "4. Funciones: Pasar una lista pasa la referencia—mutar con `.append()` afecta al llamador, mientras reasignar `items = [...]` solo cambia el nombre local."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Call-by-Object-Reference (Pass-by-Assignment) & CPython Interning",
+          "detail": "Python is neither purely 'pass-by-value' nor purely 'pass-by-reference'—it uses Call-by-Object-Reference. Inside a function, the parameter becomes a new local name bound to the passed object. Also beware using `is` on strings or integers: CPython caches small integers (-5 to 256) and short identifier strings, which can make `a is b` appear True by coincidence for small numbers and unexpectedly False for 1000! Always use `==` for values and reserve `is` for singletons like `None`.",
+          "detail_es": "Python no es puramente 'paso por valor' ni 'paso por referencia': usa paso por referencia de objeto. Dentro de una función, el parámetro es un nombre local enlazado al objeto recibido. Además, evita `is` para enteros o cadenas: CPython guarda en caché enteros pequeños (-5 a 256), lo que hace que `a is b` dé True por casualidad en números bajos y False en 1000. Usa siempre `==` para valores y reserva `is` para `None`."
+        }
+      },
+      {
+        "id": "12-2",
+        "num": "12.2",
+        "title": "Program Design: Algorithms, Decomposition, Abstraction & Requirements → Tests",
+        "why": "Jumping straight into typing syntax without designing the solution leads to tangled code that is painful to debug. Professional engineers start with the problem, sketch the algorithm, decompose responsibilities into small functions or classes, and turn requirements directly into automated tests.",
+        "concept": "**Algorithm**: a clear step-by-step plan before Python syntax. **Decomposition**: splitting a large problem into focused parts where each function or class has one clear job. **Abstraction**: using a clean interface (`course.enroll(student)`) without worrying about internal details. **Function vs. Class**: use a function for a single stateless transformation; use a class when data (state) and behaviors must live together. **Separation of Concerns**: keep core logic/models separate from file I/O and UI so core rules can be tested cleanly.",
+        "code": "class Course:\n    def __init__(self, title):\n        self.title = title\n        self.students = []\n\n    def enroll(self, name):\n        if name in self.students:\n            return False\n        self.students.append(name)\n        return True\n\ncsi = Course('CSI 115')\nassert csi.enroll('Amy') is True\nassert csi.enroll('Ben') is True\nassert csi.enroll('Amy') is False\nprint(f'{csi.title} roster ({len(csi.students)}): {csi.students}')",
+        "expected_output": "CSI 115 roster (2): ['Amy', 'Ben']",
+        "pitfall": "Mixing business logic, `input()` prompts, and file saving all inside one giant 80-line function! When everything is glued together, you cannot test a single rule without manually typing inputs or modifying files on disk.",
+        "rep": {
+          "title": "Course Roster Design & Guard Rep",
+          "prompt": "Design class Course(title) with self.students = [] and method enroll(self, name) that prevents duplicates: if name is already in self.students return False, else append name and return True. Enroll 'Amy', 'Ben', and 'Amy' again. Store len(course.students) in 'roster_count'.",
+          "starter": "class Course:\n    def __init__(self, title):\n        self.title = title\n        self.students = []\n\n    def enroll(self, name):\n        # TODO: prevent duplicates; return False if already enrolled, else append and return True\n        pass\n\ncourse = Course('CSI 115')\nassert course.enroll('Amy') is True\nassert course.enroll('Ben') is True\nassert course.enroll('Amy') is False\nroster_count = \nprint(roster_count)",
+          "test_var": "roster_count",
+          "expected_val": 2,
+          "title_es": "Repetición: Diseño y Validación de Lista de Curso",
+          "prompt_es": "Diseña la clase Course(title) con self.students = [] y el método enroll(self, name) que evite duplicados: si name ya está en self.students retorna False, si no agrégalo y retorna True. Inscribe a 'Amy', 'Ben' y 'Amy' de nuevo. Guarda len(course.students) en 'roster_count'."
+        },
+        "quiz": {
+          "question": "Why does software engineering separate core business logic (like `Course.enroll()`) from file I/O or `input()` prompts?",
+          "options": [
+            "Python forbids opening files inside programs that contain classes",
+            "Separation of concerns makes core rules reusable, readable, and directly testable with automated assertions without needing manual typing or disk files",
+            "Functions without `input()` run on a separate GPU thread",
+            "Classes are only allowed to contain one method"
+          ],
+          "answer": 1,
+          "explanation": "When business rules are cleanly isolated from I/O, you can verify every requirement and edge case instantaneously with `assert` or `pytest` and reuse the same logic across CLI, web, or GUI frontends.",
+          "question_es": "¿Por qué la ingeniería de software separa la lógica central (como `Course.enroll()`) de los archivos o de `input()`?",
+          "options_es": [
+            "Python prohíbe abrir archivos en programas que usan clases",
+            "La separación de responsabilidades hace las reglas reutilizables, legibles y directamente comprobables con pruebas automatizadas sin entrada manual ni disco",
+            "Las funciones sin `input()` se ejecutan en la GPU",
+            "Las clases solo pueden tener un método"
+          ],
+          "explanation_es": "Al aislar las reglas de negocio de la entrada/salida, puedes validar cada requisito al instante con `assert` o `pytest` y reutilizar la misma lógica en consola, web o interfaz gráfica."
+        },
+        "title_es": "Diseño de Programas: Algoritmos, Descomposición, Abstracción y Requisitos → Pruebas",
+        "why_es": "Saltar directo a escribir sintaxis sin diseñar produce código enredado y difícil de depurar. Los ingenieros comienzan por el problema, esbozan el algoritmo, descomponen responsabilidades en funciones o clases pequeñas y convierten requisitos en pruebas automatizadas.",
+        "concept_es": "**Algoritmo**: plan paso a paso antes de escribir sintaxis. **Descomposición**: dividir un problema grande en piezas enfocadas con una sola responsabilidad. **Abstracción**: usar una interfaz limpia (`course.enroll(student)`) sin preocuparse por los detalles internos. **Función vs Clase**: usa función para una transformación puntual y clase cuando el estado y el comportamiento deben vivir juntos. **Separación de responsabilidades**: mantén la lógica central separada de archivos y `input()`.",
+        "pitfall_es": "¡Mezclar lógica de negocio, peticiones `input()` y escritura de archivos dentro de una sola función gigante de 80 líneas! Cuando todo está pegado, no puedes probar una regla sin teclear manualmente ni tocar el disco.",
+        "book_ref": {
+          "gaddis_chapter": 5,
+          "gaddis_section": "Ch 2 (2.1), Ch 5 (5.1, 5.3) & Ch 10 (10.4)",
+          "title": "Designing Programs, Top-Down Design & OOP Architecture",
+          "explanation": "Gaddis outlines the program development cycle: design the algorithm first using pseudocode or flowcharts, apply top-down modular decomposition into focused functions, and identify candidate classes, responsibilities, and collaborations before coding.",
+          "explanation_es": "Gaddis detalla el ciclo de desarrollo: diseñar primero el algoritmo con pseudocódigo, aplicar descomposición modular en funciones enfocadas e identificar clases, responsabilidades y relaciones antes de programar."
+        },
+        "breakdown": {
+          "analogy": "Think of a restaurant kitchen. The menu (abstraction) lets customers order 'Pasta' without knowing the stove temperature. Stations (decomposition)—prep, grill, pastry, cashier—each own one job so a broken receipt printer never ruins the recipe.",
+          "analogy_es": "Piensa en la cocina de un restaurante. El menú (abstracción) permite pedir 'Pasta' sin saber la temperatura del horno. Las estaciones (descomposición)—preparación, parrilla, caja—tienen un rol claro para que un fallo en la impresora no arruine la receta.",
+          "steps": [
+            "1. Clarify Requirements: Define exact inputs, outputs, and edge cases (e.g., duplicate enrollment must return False).",
+            "2. Sketch Algorithm & Decompose: Decide which tasks are simple functions vs. stateful classes (IS-A vs HAS-A).",
+            "3. Separate Concerns: Keep model methods pure (`enroll`, `roster_names`) and put disk saving in dedicated helpers (`save_roster`).",
+            "4. Requirement → Test: Translate every requirement into an `assert` check covering normal and boundary inputs."
+          ],
+          "steps_es": [
+            "1. Aclarar Requisitos: Define entradas, salidas y casos límite (ej. inscripción duplicada debe devolver False).",
+            "2. Algoritmo y Descomposición: Decide qué tareas son funciones y cuáles son clases con estado (ES-UN vs TIENE-UN).",
+            "3. Separar Responsabilidades: Mantén los métodos del modelo puros y pon el guardado en disco en funciones dedicadas.",
+            "4. Requisito → Prueba: Traduce cada requisito en una aserción `assert` cubriendo casos normales y límites."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Correctness, Design & Style — The Three Pillars of Production Code",
+          "detail": "In professional code reviews, 'it works' is only the first bar. Reviewers evaluate three distinct dimensions: (1) Correctness (meets requirements including edge cases, backed by tests), (2) Design (clean decomposition, low coupling, appropriate data structures and OOP boundaries), and (3) Style/Readability (PEP 8 naming, guard clauses, clear docstrings so teammates can maintain it 6 months later).",
+          "detail_es": "En revisiones profesionales de código, 'funciona' es solo el primer nivel. Se evalúan tres dimensiones: (1) Corrección (cumple requisitos y casos límite con pruebas), (2) Diseño (buena descomposición, bajo acoplamiento y estructuras adecuadas) y (3) Estilo/Legibilidad (nombres claros PEP 8 y guard clauses para que otro ingeniero pueda mantenerlo meses después)."
+        }
+      }
+    ]
+  },
+  {
+    "num": 13,
+    "code_module": "Module 10.1 & 10.2",
+    "title": "Automotive Test Automation & CAN Validation",
+    "icon": "🚗",
+    "prof_source": "Prof. Jade Cao (CCCC) — Lecture_Module10.1_test_auto & 10.2_validation / pytest & Automotive HIL",
+    "desc": "One Python, many industries: translating vehicle safety requirements into Boolean logic and parametrized pytest suites, then validating messy real-world CAN bus signals (DBC decoding, arbitration priority, timeouts, median plausibility, rolling counters, and HIL).",
+    "title_es": "Módulo 10.1 y 10.2: Automatización de Pruebas Automotrices y Validación CAN",
+    "desc_es": "Un Python, muchas industrias: traducir requisitos de seguridad vehicular a lógica booleana y suites parametrizadas de pytest, y validar señales reales del bus CAN (decodificación DBC, prioridad de arbitraje, timeouts, plausibilidad por mediana, contadores cíclicos y HIL).",
+    "sections": [
+      {
+        "id": "13-1",
+        "num": "13.1",
+        "title": "Vehicle Safety Rules, Boolean Logic & Parametrized pytest",
+        "why": "In safety-critical industries like automotive (GM, Ford, Tesla, Rivian), software defects can endanger drivers. Validation engineers translate written engineering specifications into exact Boolean conditions and run automated boundary suites with `@pytest.mark.parametrize`.",
+        "concept": "Translate requirements literally: `speed >= 70`, chained range `20 <= temp <= 45`, and compound rules `speed < 100 and battery >= 20 and not critical_warning`. **Boundary Thinking**: always test the exact threshold and 1 step on each side (e.g., `69, 70, 71` or `29, 30, 35, 36`). **Parametrized Testing**: `@pytest.mark.parametrize('speed, expected', [(69, False), (70, True), ...])` runs one clean test function across dozens of input/expected pairs.",
+        "code": "def can_enter_sport_mode(speed, battery, critical_warning):\n    return speed < 100 and battery >= 20 and not critical_warning\n\ncases = [\n    (60, 80, False, True),\n    (99, 20, False, True),\n    (100, 20, False, False),\n    (60, 19, False, False),\n    (60, 80, True, False),\n]\nfor spd, bat, warn, exp in cases:\n    actual = can_enter_sport_mode(spd, bat, warn)\n    assert actual == exp\nprint(f'All {len(cases)} Sport Mode boundary tests passed!')",
+        "expected_output": "All 5 Sport Mode boundary tests passed!",
+        "pitfall": "Off-by-one boundary bugs (`>` instead of `>=`, or `<=` instead of `<`). If Sport Mode requires `speed < 100`, testing only `60` and `110` misses the bug—you MUST test `99` and `100`!",
+        "rep": {
+          "title": "Tire Pressure Monitoring (TPMS) Rep",
+          "prompt": "Implement tire_status(psi): return 'Low' if psi < 30, 'Normal' if 30 <= psi <= 35, and 'High' if psi > 35. Verify exact boundaries with assertions, and store tire_status(32) in 'tire_check'.",
+          "starter": "def tire_status(psi):\n    # TODO: return 'Low' (<30), 'Normal' (30..35), or 'High' (>35)\n    pass\n\nassert tire_status(29) == 'Low'\nassert tire_status(30) == 'Normal'\nassert tire_status(35) == 'Normal'\nassert tire_status(36) == 'High'\ntire_check = \nprint(tire_check)",
+          "test_var": "tire_check",
+          "expected_val": "Normal",
+          "title_es": "Repetición: Monitoreo de Presión de Llantas (TPMS)",
+          "prompt_es": "Implementa tire_status(psi): devuelve 'Low' si psi < 30, 'Normal' si 30 <= psi <= 35, y 'High' si psi > 35. Verifica los límites exactos con assert y guarda tire_status(32) en 'tire_check'."
+        },
+        "quiz": {
+          "question": "A specification states: 'Trigger speed warning when speed is 70 mph or higher.' Which set of test inputs best verifies the boundary?",
+          "options": [
+            "20, 40, 60",
+            "69, 70, 71",
+            "70, 80, 90",
+            "0, 50, 120"
+          ],
+          "answer": 1,
+          "explanation": "Testing 69 (just below), 70 (exact threshold), and 71 (just above) immediately catches off-by-one errors like writing `speed > 70` instead of `speed >= 70`.",
+          "question_es": "Una especificación indica: 'Activar alerta de velocidad cuando la velocidad sea de 70 mph o más'. ¿Qué conjunto de entradas verifica mejor el límite?",
+          "options_es": [
+            "20, 40, 60",
+            "69, 70, 71",
+            "70, 80, 90",
+            "0, 50, 120"
+          ],
+          "explanation_es": "Probar 69 (justo debajo), 70 (umbral exacto) y 71 (justo encima) detecta de inmediato errores de límite como escribir `speed > 70` en lugar de `speed >= 70`."
+        },
+        "title_es": "Reglas de Seguridad Vehicular, Lógica Booleana y pytest Parametrizado",
+        "why_es": "En industrias críticas como la automotriz (GM, Ford, Tesla, Rivian), un error de software puede poner en riesgo a los conductores. Los ingenieros de validación traducen especificaciones a lógica booleana exacta y ejecutan pruebas de límites con `@pytest.mark.parametrize`.",
+        "concept_es": "Traduce los requisitos con precisión: `speed >= 70`, rango encadenado `20 <= temp <= 45` y reglas compuestas `speed < 100 and battery >= 20 and not critical_warning`. **Pensamiento de límites**: prueba siempre el umbral exacto y ±1 (`69, 70, 71`). **Pruebas parametrizadas**: `@pytest.mark.parametrize` ejecuta una misma prueba sobre docenas de pares entrada/esperado sin código repetido.",
+        "pitfall_es": "Errores de límite por uno (`>` en lugar de `>=`, o `<=` en lugar de `<`). Si el modo Sport exige `speed < 100`, probar solo `60` y `110` oculta el error: ¡debes probar `99` y `100`!",
+        "book_ref": {
+          "gaddis_chapter": 3,
+          "gaddis_section": "Sections 3.4, 3.5, 3.6 & Python Crash Course Ch 11",
+          "title": "Boolean Logic, Range Checking & Automated Validation Suites",
+          "explanation": "Gaddis covers logical operators (and, or, not), truth tables, and range checking with chained comparisons. Combining these rules with pytest parametrization turns specification tables into executable automotive safety verification suites.",
+          "explanation_es": "Gaddis explica operadores lógicos (and, or, not), tablas de verdad y comprobación de rangos. Combinar estas reglas con la parametrización de pytest convierte tablas de requisitos en suites ejecutables de validación automotriz."
+        },
+        "breakdown": {
+          "analogy": "Think of an airport security checklist with multiple independent gates. Every condition in an `and` chain must pass—one critical warning flag (`not critical_warning` becomes False) immediately blocks Sport Mode even if speed and battery are ideal.",
+          "analogy_es": "Piensa en un control de seguridad aeroportuario con varias compuertas. Todas las condiciones en una cadena `and` deben cumplirse: una sola alerta crítica (`not critical_warning` en False) bloquea el modo Sport aunque la velocidad y la batería sean ideales.",
+          "steps": [
+            "1. Read Spec Carefully: Identify exact inclusive (`>=`, `<=`) vs exclusive (`>`, `<`) thresholds.",
+            "2. Design Boundary Table First: List normal cases and transition values (just below, at, just above each edge).",
+            "3. Implement Guard Logic: Express conditions cleanly using Python chained comparisons and boolean operators.",
+            "4. Parametrize with pytest: Feed all boundary tuples into `@pytest.mark.parametrize` so a failing case pinpoints the exact input."
+          ],
+          "steps_es": [
+            "1. Leer Especificación: Distingue límites inclusivos (`>=`, `<=`) de exclusivos (`>`, `<`).",
+            "2. Tabla de Límites Primero: Lista casos normales y valores de transición (debajo, en y encima del umbral).",
+            "3. Implementar Lógica: Expresa las condiciones con comparaciones encadenadas y operadores booleanos limpios.",
+            "4. Parametrizar en pytest: Alimenta las tuplas en `@pytest.mark.parametrize` para detectar exactamente qué entrada falló."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Why Automotive Validation Writes Tests Before Code (V-Model & Requirements Traceability)",
+          "detail": "In automotive engineering (ISO 26262 / V-Model), every software requirement gets a unique Requirement ID linked directly to automated test cases in Python/pytest. Writing test cases before implementation forces ambiguity out into the open ('What if speed is exactly 70? What if PSI is negative?') before code ever ships to an Electronic Control Unit (ECU).",
+          "detail_es": "En ingeniería automotriz (ISO 26262 / Modelo V), cada requisito tiene un identificador enlazado directamente a pruebas automatizadas en Python/pytest. Escribir las pruebas antes que el código expone ambigüedades ('¿Qué pasa si la velocidad es exactamente 70?') antes de que el software llegue a una ECU."
+        }
+      },
+      {
+        "id": "13-2",
+        "num": "13.2",
+        "title": "Real-World CAN Bus Signals: DBC Decoding, Plausibility, Timeouts & Rolling Counters",
+        "why": "A clean classroom variable like `speed = 70` actually arrives inside a real car as raw hex bytes broadcast over a shared Controller Area Network (CAN) wire. Real sensors drop packets, freeze at stale values, spike to 180 mph, or report physically impossible battery percentages like 255%.",
+        "concept": "Modern cars contain dozens of **ECUs** sharing a **CAN bus** where **lower arbitration ID = higher priority** (Brake `0x080` beats Entertainment `0x500`). A **DBC** file defines how raw bytes decode into physical signals (`raw * scale + offset`). Five real-world validation checks: (1) **Timeout** (`current_t - prev_t > limit`), (2) **Range plausibility** (`0 <= battery <= 100`), (3) **Cross-sensor outlier** using `statistics.median` (robust against spikes where `mean` gets distorted), (4) **Frozen sensor** (unchanging value while other wheels accelerate), and (5) **Rolling counter** wraparound (`expected = (previous + 1) % 16`). Engineers test these via **Fault Injection** and **Hardware-in-the-Loop (HIL)**.",
+        "code": "from statistics import mean, median\n\n# 1. Decode little-endian CAN speed (scale 0.5 mph) from hex bytes '8C 00'\nraw = bytes.fromhex('8C 00 4F 01 07 00 00 00')\nspeed_mph = int.from_bytes(raw[0:2], 'little') * 0.5\nbattery_pct = raw[2]\n\n# 2. Plausibility: median resists a broken 180 mph sensor spike\nwheels = [64, 65, 64, 180]\noutliers = [w for w in wheels if abs(w - median(wheels)) > 5]\n\n# 3. Rolling 4-bit counter (0..15) wraparound\nprint(f'Decoded CAN -> Speed: {speed_mph} mph, Battery: {battery_pct}%')\nprint(f'Mean: {mean(wheels):.1f} vs Median: {median(wheels):.1f} | Outliers: {outliers}')\nprint(f'Wraparound 15 -> 0 valid: {0 == (15 + 1) % 16}')",
+        "expected_output": "Decoded CAN -> Speed: 70.0 mph, Battery: 79%\nMean: 93.2 vs Median: 64.5 | Outliers: [180]\nWraparound 15 -> 0 valid: True",
+        "pitfall": "Checking rolling counter continuity with `current == previous + 1`! When a 4-bit counter wraps from `15` back to `0`, `0 == 16` fails falsely unless you apply modulo wraparound `(previous + 1) % 16`. Similarly, using `mean()` instead of `median()` lets one bad wheel reading drag the whole average off target.",
+        "rep": {
+          "title": "CAN Rolling Counter Wraparound Rep",
+          "prompt": "Implement sequence_ok(previous, current, max_count=16) returning True if current equals (previous + 1) % max_count, else False. Assert normal increment (14->15), wraparound (15->0), and skipped frame (15->2). Store sequence_ok(15, 0) in 'seq_ok'.",
+          "starter": "def sequence_ok(previous, current, max_count=16):\n    # TODO: check if current matches (previous + 1) % max_count\n    pass\n\nassert sequence_ok(14, 15) is True\nassert sequence_ok(15, 0) is True\nassert sequence_ok(15, 2) is False\nseq_ok = \nprint(seq_ok)",
+          "test_var": "seq_ok",
+          "expected_val": "True",
+          "title_es": "Repetición: Contador Cíclico de Mensajes CAN",
+          "prompt_es": "Implementa sequence_ok(previous, current, max_count=16) devolviendo True si current equivale a (previous + 1) % max_count, si no False. Verifica incremento normal (14->15), reinicio cíclico (15->0) y salto perdido (15->2). Guarda sequence_ok(15, 0) en 'seq_ok'."
+        },
+        "quiz": {
+          "question": "Four wheel sensors report `[64, 65, 64, 180]` mph. Why is `median()` far better than `mean()` as the reference value to flag the faulty sensor?",
+          "options": [
+            "`median()` is built into Python without importing anything",
+            "The extreme `180` spike pulls the `mean()` up to `93.25` (making normal wheels look wrong), whereas `median()` stays at `64.5` and cleanly isolates `180` as the outlier",
+            "`mean()` only works on strings",
+            "`median()` automatically deletes bad sensors from the list"
+          ],
+          "answer": 1,
+          "explanation": "A single corrupted sensor reading severely skews the arithmetic mean (`93.25`), while the median (`64.5`) remains anchored to the healthy majority, allowing `abs(w - median) > tolerance` to pinpoint the single faulty wheel.",
+          "question_es": "Cuatro sensores de rueda reportan `[64, 65, 64, 180]` mph. ¿Por qué `median()` es mucho mejor que `mean()` como referencia para detectar el sensor fallido?",
+          "options_es": [
+            "`median()` no requiere importarse en Python",
+            "El pico extremo `180` arrastra la media `mean()` hasta `93.25` (haciendo parecer malas a las ruedas sanas), mientras `median()` queda en `64.5` y aísla limpiamente a `180`",
+            "`mean()` solo funciona con cadenas de texto",
+            "`median()` borra automáticamente los sensores dañados"
+          ],
+          "explanation_es": "Una sola lectura corrupta distorsiona gravemente el promedio (`93.25`), mientras la mediana (`64.5`) permanece anclada a la mayoría sana y permite aislar el único valor atípico."
+        },
+        "title_es": "Señales Reales del Bus CAN: Decodificación DBC, Plausibilidad, Timeouts y Contadores",
+        "why_es": "Una variable limpia como `speed = 70` en realidad viaja dentro de un auto como bytes hexadecimales sobre una red CAN compartida. Los sensores reales pierden paquetes, se congelan, marcan picos de 180 mph o reportan una batería imposible de 255%.",
+        "concept_es": "Un auto moderno conecta decenas de **ECUs** por un **bus CAN** donde un **ID de arbitraje más bajo tiene mayor prioridad** (Freno `0x080` vence a Entretenimiento `0x500`). Un archivo **DBC** traduce bytes crudos a unidades físicas (`raw * scale + offset`). Cinco validaciones reales: (1) **Timeout** (`gap > limite`), (2) **Rango físico** (`0 <= battery <= 100`), (3) **Atípicos con `statistics.median`**, (4) **Sensor congelado** y (5) **Contador cíclico** (`(previous + 1) % 16`). Todo esto se prueba mediante **Inyección de Fallas** y **Hardware-in-the-Loop (HIL)**.",
+        "pitfall_es": "¡Verificar un contador cíclico con `current == previous + 1`! Cuando un contador de 4 bits vuelve de `15` a `0`, `0 == 16` da falso error si olvidas el módulo `(previous + 1) % 16`. Igualmente, usar `mean()` en vez de `median()` deja que un solo sensor dañado contamine el promedio.",
+        "book_ref": {
+          "gaddis_chapter": 4,
+          "gaddis_section": "Ch 4 (4.6), Ch 6 (6.4–6.5) & Ch 7 (7.7)",
+          "title": "Input Validation Loops, Defensive Checking & Processing Data Logs",
+          "explanation": "Gaddis stresses never trusting raw external input—validating ranges, detecting sentinel gaps, and processing multi-record logs defensively. Automotive CAN validation applies those exact Python fundamentals to real binary telemetry streams.",
+          "explanation_es": "Gaddis enfatiza nunca confiar ciegamente en entradas externas: validar rangos, detectar huecos y procesar registros defensivamente. La validación automotriz CAN aplica exactamente esos fundamentos de Python a flujos binarios reales."
+        },
+        "breakdown": {
+          "analogy": "Think of a shared hospital intercom (CAN bus) where 'Code Blue' (lowest ID `0x080`) automatically overrides the cafeteria announcement (`0x500`), and every nurse signs messages with a repeating 0–15 stamp so a missing number immediately reveals a dropped call.",
+          "analogy_es": "Piensa en un intercomunicador de hospital (bus CAN) donde 'Código Azul' (ID bajo `0x080`) interrumpe automáticamente al anuncio de cafetería (`0x500`), y cada aviso lleva un sello del 0 al 15 para detectar de inmediato si faltó un mensaje.",
+          "steps": [
+            "1. Arbitration & Decoding: Filter by CAN ID (`0x201` VehicleStatus, `0x202` WheelSpeeds) and unpack scaled bytes per the DBC spec.",
+            "2. Liveness & Sequence: Measure timestamp gaps (`current_t - prev_t > 0.25`) and verify rolling counter `(prev + 1) % 16`.",
+            "3. Plausibility Checks: Flag out-of-range values (e.g. Battery 255%), median outliers across wheels, and frozen readings during acceleration.",
+            "4. Fault Injection & HIL: Deliberately inject bad frames on a bench simulator before testing on a real highway."
+          ],
+          "steps_es": [
+            "1. Arbitraje y Decodificación: Filtra por ID CAN (`0x201`, `0x202`) y desempaqueta los bytes escalados según el DBC.",
+            "2. Latencia y Secuencia: Mide huecos de tiempo (`current_t - prev_t > 0.25`) y comprueba el contador `(prev + 1) % 16`.",
+            "3. Plausibilidad: Marca valores fuera de rango (Batería 255%), atípicos frente a la mediana y sensores congelados.",
+            "4. Inyección de Fallas y HIL: Inyecta fallas deliberadamente en banco de pruebas antes de salir a carretera."
+          ]
+        },
+        "deep_dive": {
+          "concept": "CAN Bitwise Arbitration & Hardware-in-the-Loop (HIL) Verification",
+          "detail": "On a physical CAN bus, dominant bits (0) overwrite recessive bits (1). Because ECUs transmit their ID MSB-first while listening to the wire, any node sending a 1 when another sends a 0 immediately backs off—guaranteeing the lowest numerical ID (`0x080` Brakes) wins the bus with zero collision delay. In HIL labs, Python scripts drive real ECUs with simulated sensor voltages and fault-injected CAN logs using `cantools` and `python-can`.",
+          "detail_es": "En un bus CAN físico, los bits dominantes (0) sobrescriben a los recesivos (1). Al transmitir el ID bit a bit mientras escuchan el cable, el nodo con el ID numérico más bajo (`0x080` Frenos) gana la red sin colisiones. En laboratorios HIL, scripts de Python alimentan ECUs reales con fallas inyectadas mediante `cantools` y `python-can`."
+        }
+      }
+    ]
+  },
+  {
+    "num": 14,
+    "code_module": "Module 11.1 & 11.2",
+    "title": "Data Analytics, Visualization & NC Population Lab",
+    "icon": "📊",
+    "prof_source": "Prof. Jade Cao (CCCC) — Lecture_Module11.1 & 11.2_Analytics_Viz / NC OSBM Real Data & Gaddis Ch 4, 7",
+    "desc": "Seven ways real analysts think (segments, joins, counts vs rates, sample size, trend vs noise, efficiency, rare-event error costs) plus a complete end-to-end NC county population investigation using nested loops, comparable rates, quadrant analysis, and linear regression.",
+    "title_es": "Módulo 11.1 y 11.2: Analítica de Datos, Visualización y Laboratorio de Población de NC",
+    "desc_es": "Siete lentes de pensamiento analítico (segmentos, uniones, conteos vs tasas, tamaño muestral, tendencia vs ruido, eficiencia y eventos raros) más una investigación completa de población de NC con bucles anidados, tasas comparables, cuadrantes y regresión lineal.",
+    "sections": [
+      {
+        "id": "14-1",
+        "num": "14.1",
+        "title": "Analyst Thinking: The Seven Lenses (Segments, Joins, Rates, Noise & Rare Events)",
+        "why": "Plotting a chart is easy—drawing the RIGHT conclusion from messy real-world data is the hard part. Raw counts mislead across differently sized groups, small samples exaggerate extremes, and 90% accuracy can still mean catching zero cyberattacks.",
+        "concept": "Prof. Cao's **Seven Analytical Lenses**: (1) **Segment & Compare** (`groupby().agg(['count','mean','median'])`), (2) **Join Tables** (`pd.merge(left, right, on='id', how='left')`), (3) **Counts vs. Rates** (always check the denominator & data vintage!), (4) **Evidence / Sample Size** (filter low-confidence small-n rows), (5) **Trend vs. Noise** (rolling 3-month average smooths monthly wiggles), (6) **Volume vs. Efficiency** (`points / attempts`), and (7) **Rare Events & Error Cost** (on imbalanced security traffic, a dummy classifier predicting 'BENIGN' gets >80% accuracy while missing 100% of attacks!).",
+        "code": "# Counts vs. Rates (NC Early Voting Snapshot) & Imbalanced Accuracy Trap\ncounties = [\n    ('Wake', 334087, 863740),\n    ('Orange', 52515, 112748),\n]\nfor name, votes, reg in counties:\n    rate = (votes / reg) * 100\n    print(f'{name}: {votes:,} votes ({rate:.1f}% of registered)')\n\nbenign, attacks = 2072254, 439977\ndummy_acc = benign / (benign + attacks) * 100\nprint(f'Dummy classifier accuracy: {dummy_acc:.1f}% | Attacks caught: 0%')",
+        "expected_output": "Wake: 334,087 votes (38.7% of registered)\nOrange: 52,515 votes (46.6% of registered)\nDummy classifier accuracy: 82.5% | Attacks caught: 0%",
+        "pitfall": "Comparing raw counts across unequal populations (saying Wake had higher turnout than Orange solely because 334k > 52k!) or reporting overall accuracy on imbalanced datasets without checking a confusion matrix and recall.",
+        "rep": {
+          "title": "Counts vs. Comparable Rates Rep",
+          "prompt": "Write calc_rate(votes, registered) returning round((votes / registered) * 100, 1). Assert calc_rate(500, 1000) == 50.0. Store calc_rate(112311, 249647) in 'vote_rate'.",
+          "starter": "def calc_rate(votes, registered):\n    # TODO: return percentage rate rounded to 1 decimal place\n    pass\n\nassert calc_rate(500, 1000) == 50.0\nvote_rate = \nprint(vote_rate)",
+          "test_var": "vote_rate",
+          "expected_val": "45.0",
+          "title_es": "Repetición: Conteos vs. Tasas Comparables",
+          "prompt_es": "Escribe calc_rate(votes, registered) devolviendo round((votes / registered) * 100, 1). Verifica con assert calc_rate(500, 1000) == 50.0. Guarda calc_rate(112311, 249647) en 'vote_rate'."
+        },
+        "quiz": {
+          "question": "A cybersecurity network dataset is 82.5% benign traffic and 17.5% attacks. A model predicts 'BENIGN' for every single packet and reports 82.5% accuracy. Why is this model dangerous?",
+          "options": [
+            "82.5% is always lower than 90%",
+            "Overall accuracy hides class imbalance—the model catches 0% of actual attacks (100% false-negative rate on threats)",
+            "Cybersecurity models cannot use percentages",
+            "Accuracy only applies to line charts"
+          ],
+          "answer": 1,
+          "explanation": "When important events are rare, raw accuracy is misleading. Analysts inspect the confusion matrix, false negatives, and recall because missing an attack costs far more than flagging a benign alert.",
+          "question_es": "Un conjunto de datos de red tiene 82.5% de tráfico benigno y 17.5% de ataques. Un modelo predice 'BENIGNO' para todo y reporta 82.5% de exactitud. ¿Por qué es peligroso?",
+          "options_es": [
+            "Porque 82.5% siempre es menor que 90%",
+            "La exactitud global oculta el desbalance de clases: el modelo atrapa el 0% de los ataques reales (100% de falsos negativos en amenazas)",
+            "Los modelos de ciberseguridad no usan porcentajes",
+            "La exactitud solo aplica a gráficos de líneas"
+          ],
+          "explanation_es": "Cuando los eventos críticos son raros, la exactitud bruta engaña. Los analistas revisan la matriz de confusión y los falsos negativos porque ignorar un ataque cuesta mucho más que investigar una alerta falsa."
+        },
+        "title_es": "Pensamiento Analítico: Las Siete Lentes (Segmentos, Uniones, Tasas, Ruido y Eventos Raros)",
+        "why_es": "Dibujar un gráfico es sencillo; llegar a la conclusión CORRECTA con datos reales es el reto. Los conteos brutos engañan entre grupos de distinto tamaño, las muestras pequeñas exageran extremos y un 82% de exactitud puede atrapar cero ciberataques.",
+        "concept_es": "Las **Siete Lentes Analíticas** de la Prof. Cao: (1) **Segmentar y Comparar** (`groupby().agg()`), (2) **Unir Tablas** (`pd.merge(..., how='left')`), (3) **Conteos vs. Tasas** (revisa siempre el denominador y la fecha del corte), (4) **Tamaño Muestral** (evita conclusiones de muestras diminutas), (5) **Tendencia vs. Ruido** (promedio móvil de 3 meses), (6) **Volumen vs. Eficiencia** (`puntos / intentos`) y (7) **Eventos Raros y Costo del Error** (matriz de confusión frente a exactitud engañosa).",
+        "pitfall_es": "¡Comparar conteos crudos entre poblaciones desiguales (afirmar que Wake tuvo mayor participación que Orange solo porque 334k > 52k) o reportar exactitud global en datos desbalanceados sin revisar la matriz de confusión!",
+        "book_ref": {
+          "gaddis_chapter": 7,
+          "gaddis_section": "Sections 7.7, 7.11 & Data Science Companion",
+          "title": "Processing Tabular Data & Plotting with Matplotlib",
+          "explanation": "Gaddis introduces Matplotlib bar, line, and scatter charts along with list/tabular processing. Real-world analyst workflows build directly on those plotting skills by validating denominators, grouping segments, and auditing statistical evidence before communicating findings.",
+          "explanation_es": "Gaddis presenta gráficos de barras, líneas y dispersión con Matplotlib junto al procesamiento tabular. Los flujos analíticos reales construyen sobre esa base validando denominadores, agrupando segmentos y auditando la evidencia antes de comunicar hallazgos."
+        },
+        "breakdown": {
+          "analogy": "Think of judging two basketball players: Player A scored 30 points on 35 shots (volume), while Player B scored 24 points on 12 shots (efficiency). Looking only at total points hides who actually makes shots count.",
+          "analogy_es": "Piensa en evaluar a dos jugadores de baloncesto: el Jugador A anotó 30 puntos en 35 tiros (volumen), mientras el Jugador B anotó 24 puntos en 12 tiros (eficiencia). Mirar solo el total de puntos oculta quién aprovecha mejor sus tiros.",
+          "steps": [
+            "1. Inspect Unit of Analysis: Ask 'What does one row represent?' before computing anything.",
+            "2. Normalize to Rates: Divide raw counts by the proper denominator (registered voters, population, shot attempts).",
+            "3. Compare Segments & Smooth Noise: Use `groupby`, `merge`, and rolling means instead of reacting to single noisy points.",
+            "4. Audit Limitations & AI Outputs: Verify every number in Python—never paste unverified AI statistics into a report."
+          ],
+          "steps_es": [
+            "1. Inspeccionar la Unidad de Análisis: Pregunta '¿Qué representa una fila?' antes de calcular.",
+            "2. Normalizar a Tasas: Divide conteos brutos entre su denominador correcto (votantes, población, intentos).",
+            "3. Segmentar y Suavizar Ruido: Usa `groupby`, `merge` y promedios móviles en lugar de reaccionar a un punto aislado.",
+            "4. Auditar Limitaciones e IA: Verifica cada número en Python; nunca pegues estadísticas de IA sin comprobar."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Data Vintage Mismatch, Denominator Drift & AI Analyst Auditing",
+          "detail": "In Module 11.1's real NC 2026 voting example, the numerator (early votes as of Nov 1) and denominator (registered voters as of Sep 12) come from different dates—and same-day registration adds voters during early voting! Great analysts explicitly document data vintage limitations and treat LLMs as coding assistants whose claims must always be verified against the actual DataFrame.",
+          "detail_es": "En el ejemplo real de elecciones de NC del Módulo 11.1, el numerador (votos anticipados al 1 nov) y el denominador (registrados al 12 sep) tienen fechas distintas. Los buenos analistas documentan siempre la vigencia de los datos y auditan cualquier cálculo de IA contra el DataFrame real."
+        }
+      },
+      {
+        "id": "14-2",
+        "num": "14.2",
+        "title": "Nested Loops, Comparable Rates, Quadrant Analysis & Linear Regression (NC OSBM)",
+        "why": "Real investigations go end-to-end: loading a CSV snapshot (or API response), decomposing total change into natural change vs. migration, building a simple regression model, and then questioning the model by inspecting its largest residuals (exceptions).",
+        "concept": "**Nested Loops**: an outer loop chooses each row/group while the inner loop processes every item inside it (`i=0,j=0 → i=0,j=1 → i=1,j=0...`). **Demographic Decomposition**: `numeric_change = natural_change + net_migration` (`births - deaths` + net movers). **Quadrant Analysis**: plotting `natural_change_rate` vs `migration_rate` reveals counties with negative natural change rescued by positive migration. **Simple Linear Regression**: `predicted = intercept + slope * x`; **Residual** = `actual - predicted` exposes outliers the simple model misses. **Estimate** (measured past) ≠ **Projection** (modeled future).",
+        "code": "# 1. Nested loop (2x2 matrix trace)\ngrid = [[10, 20], [30, 40]]\nflat = [grid[r][c] for r in range(2) for c in range(2)]\n\n# 2. NC OSBM County Quadrant & Linear Residual (Alamance County)\npop_2020, nat_chg, net_mig, actual_growth = 171476, -191, 13795, 7.9\nmig_rate = (net_mig / pop_2020) * 100\nrescued = nat_chg < 0 and (nat_chg + net_mig) > 0\npredicted = 0.2 + 1.0 * mig_rate\nresidual = actual_growth - predicted\nprint(f'Grid flat: {flat}')\nprint(f'Alamance migration rate: {mig_rate:.2f}% | Rescued by migration: {rescued}')\nprint(f'Actual: {actual_growth:.1f}% | Predicted: {predicted:.2f}% | Residual: {residual:.2f}%')",
+        "expected_output": "Grid flat: [10, 20, 30, 40]\nAlamance migration rate: 8.04% | Rescued by migration: True\nActual: 7.9% | Predicted: 8.24% | Residual: -0.34%",
+        "pitfall": "Treating a **population projection** (e.g., 2025–2030 forecast) as a guaranteed fact rather than a model based on assumptions, or assuming a strong linear slope (`migration → growth`) explains every county without checking residuals!",
+        "rep": {
+          "title": "Linear Regression Residual Rep",
+          "prompt": "Given linear model predicted = intercept + slope * migration_rate, write calc_residual(actual_growth, migration_rate, intercept, slope) returning round(actual_growth - predicted, 2). Store calc_residual(7.9, 8.0, 0.2, 1.0) in 'residual'.",
+          "starter": "def calc_residual(actual_growth, migration_rate, intercept, slope):\n    # TODO: compute predicted = intercept + slope * migration_rate, return round(actual_growth - predicted, 2)\n    pass\n\nassert calc_residual(5.2, 5.0, 0.2, 1.0) == 0.0\nresidual = \nprint(residual)",
+          "test_var": "residual",
+          "expected_val": -0.3,
+          "title_es": "Repetición: Residuo de Regresión Lineal",
+          "prompt_es": "Dado el modelo lineal predicted = intercept + slope * migration_rate, escribe calc_residual(actual_growth, migration_rate, intercept, slope) devolviendo round(actual_growth - predicted, 2). Guarda calc_residual(7.9, 8.0, 0.2, 1.0) en 'residual'."
+        },
+        "quiz": {
+          "question": "In a nested loop `for r in range(3): for c in range(5):`, how many times does the inner loop body execute in total?",
+          "options": [
+            "8 times (3 + 5)",
+            "15 times (3 × 5 — the inner loop completes all 5 iterations for each of the 3 outer rows)",
+            "5 times (the outer loop is skipped)",
+            "3 times (the inner loop runs once per row)"
+          ],
+          "answer": 1,
+          "explanation": "For each single iteration of the outer loop (`r = 0, 1, 2`), the inner loop runs all 5 times (`c = 0..4`), executing `3 × 5 = 15` total times.",
+          "question_es": "En un bucle anidado `for r in range(3): for c in range(5):`, ¿cuántas veces en total se ejecuta el cuerpo del bucle interno?",
+          "options_es": [
+            "8 veces (3 + 5)",
+            "15 veces (3 × 5 — el bucle interno completa sus 5 iteraciones por cada una de las 3 filas externas)",
+            "5 veces (el bucle externo se omite)",
+            "3 veces (el bucle interno corre una vez por fila)"
+          ],
+          "explanation_es": "Por cada iteración del bucle externo (`r = 0, 1, 2`), el bucle interno se ejecuta 5 veces (`c = 0..4`), dando un total de `3 × 5 = 15` ejecuciones."
+        },
+        "title_es": "Bucles Anidados, Tasas Comparables, Análisis de Cuadrantes y Regresión Lineal (NC OSBM)",
+        "why_es": "Una investigación real recorre el ciclo completo: cargar un CSV (o API), descomponer el cambio total en cambio natural vs. migración, ajustar un modelo de regresión simple y cuestionarlo inspeccionando sus residuos (excepciones).",
+        "concept_es": "**Bucles anidados**: el bucle externo selecciona cada fila/grupo y el interno recorre sus elementos. **Descomposición demográfica**: `numeric_change = natural_change + net_migration`. **Análisis de cuadrantes**: graficar `natural_change_rate` vs `migration_rate` muestra qué condados con saldo natural negativo son rescatados por la migración. **Regresión lineal**: `predicted = intercept + slope * x`; el **residuo** `actual - predicted` revela casos atípicos. **Estimación** (pasado medido) ≠ **Proyección** (futuro modelado).",
+        "pitfall_es": "¡Tratar una **proyección poblacional** (ej. 2025–2030) como un hecho garantizado en vez de un modelo basado en supuestos, o asumir que la recta de regresión explica todos los condados sin revisar los residuos!",
+        "book_ref": {
+          "gaddis_chapter": 4,
+          "gaddis_section": "Ch 4 (4.7) & Ch 7 (Sections 7.9 & 7.11)",
+          "title": "Nested Loops, Two-Dimensional Grids & Visualizing Data",
+          "explanation": "Gaddis details how nested loops traverse two-dimensional rows and columns (Section 4.7 & 7.8) and how Matplotlib plots trends (Section 7.10). Module 11.2 applies these tools with pandas and NumPy (`np.polyfit`) to official NC OSBM county data.",
+          "explanation_es": "Gaddis detalla cómo los bucles anidados recorren filas y columnas bidimensionales (Secciones 4.7 y 7.8) y cómo Matplotlib grafica tendencias (Sección 7.10). El Módulo 11.2 aplica estas herramientas con pandas y NumPy (`np.polyfit`) a datos oficiales de NC OSBM."
+        },
+        "breakdown": {
+          "analogy": "Think of reading a movie theater seating chart (nested loop: outer loop = Row A, B, C; inner loop = Seat 1..5). And think of a linear regression line as a 'typical trend ruler'—residuals tell you which counties beat or trailed the ruler and deserve closer investigation.",
+          "analogy_es": "Piensa en recorrer las butacas de un cine (bucle anidado: bucle externo = Fila A, B, C; interno = Asiento 1..5). Y piensa en una recta de regresión como una regla de tendencia típica: los residuos indican qué condados superaron o quedaron por debajo de la regla.",
+          "steps": [
+            "1. Get & Inspect Data: Load CSV snapshot (`pd.read_csv`) or API JSON (`requests.get().json()`); verify `.shape` and unit of analysis.",
+            "2. Build Comparable Rates: Divide `natural_change` and `net_migration` by `pop_2020 * 100` so large and small counties compare fairly.",
+            "3. Quadrant & Regression Model: Classify counties across 4 quadrants and fit `slope, intercept = np.polyfit(x, y, 1)`.",
+            "4. Question the Model: Compute `residual = actual - predicted` to spot exceptions (e.g., high-birth military/young counties vs. high-retirement counties)."
+          ],
+          "steps_es": [
+            "1. Obtener e Inspeccionar: Carga un CSV (`pd.read_csv`) o API JSON; verifica `.shape` y la unidad de análisis.",
+            "2. Crear Tasas Comparables: Divide `natural_change` y `net_migration` por `pop_2020 * 100` para comparar condados grandes y pequeños.",
+            "3. Cuadrantes y Regresión: Clasifica en 4 cuadrantes y ajusta `slope, intercept = np.polyfit(x, y, 1)`.",
+            "4. Cuestionar el Modelo: Calcula `residual = actual - predicted` para descubrir excepciones que el modelo simple no explica."
+          ]
+        },
+        "deep_dive": {
+          "concept": "CSV Snapshots vs. Live REST APIs & Reproducible Analytics",
+          "detail": "Analysts choose between downloaded snapshots (CSV/JSON) and live APIs (`requests.get`). A snapshot guarantees reproducibility—every teammate gets identical numbers when auditing your notebook—while APIs fetch up-to-the-minute records at the cost of network dependencies, API keys, rate limits, and schema drift.",
+          "detail_es": "Los analistas eligen entre instantáneas descargadas (CSV/JSON) y APIs en vivo (`requests.get`). Una instantánea garantiza reproducibilidad exacta al auditar el cuaderno, mientras las APIs ofrecen datos al minuto a cambio de depender de red, claves de API y cambios de esquema."
+        }
+      }
+    ]
+  },
+  {
+    "num": 15,
+    "code_module": "Module 12.1 & 12.2",
+    "title": "Game Development: Game Loops, Physics & Mechanics",
+    "icon": "🎮",
+    "prof_source": "Prof. Jade Cao (CCCC) — Lecture_Module12.1 & 12.2_Game_Dev / Pygame & State Loops",
+    "desc": "How interactive games think under the hood: the repeating Game Loop (INPUT → UPDATE → RULES/COLLISION → DRAW), FPS timing, AABB rectangle collision, velocity & bounce, resource rules (lives), dynamic difficulty, and gravity physics.",
+    "title_es": "Módulo 12.1 y 12.2: Desarrollo de Juegos — Bucle, Física y Mecánicas",
+    "desc_es": "Cómo piensan los juegos interactivos por dentro: el Bucle de Juego repetitivo (ENTRADA → ACTUALIZACIÓN → REGLAS/COLISIÓN → DIBUJO), FPS, colisión de rectángulos AABB, velocidad y rebote, vidas, dificultad dinámica y física de gravedad.",
+    "sections": [
+      {
+        "id": "15-1",
+        "num": "15.1",
+        "title": "How Games Think: Game State, The Game Loop, FPS & Rectangle Collision",
+        "why": "Every video game—from Collect the Coins and Pong to massive 3D titles—runs on the exact same heartbeat: reading input, updating math state, checking collision rules, and redrawing the screen 60 times per second. Python powers both learning labs (Pygame) and real studio pipelines (automation, build tools, testing).",
+        "concept": "The universal **Game Loop**: `while running:` executes **INPUT** (`pygame.event.get()`, `pygame.key.get_pressed()`) → **UPDATE STATE** (move positions using velocity) → **CHECK RULES / COLLISIONS** (`player.colliderect(coin)`, wall bounce `vx = -vx`) → **DRAW** (`screen.fill()`, `pygame.draw.rect()`, `pygame.display.flip()`) → **TIMING** (`clock.tick(60)` for 60 FPS). **Game State** is every value describing the game right now (`x, y, vx, vy, score, running`). A `pygame.Rect(x, y, w, h)` performs Axis-Aligned Bounding Box (AABB) overlap detection.",
+        "code": "# Pure-Python simulation of a 5-frame Pygame Game Loop (Update -> Collision/Bounce -> Log)\ndef rects_collide(a, b):\n    return (a['x'] < b['x'] + b['w'] and a['x'] + a['w'] > b['x'] and\n            a['y'] < b['y'] + b['h'] and a['y'] + a['h'] > b['y'])\n\nball = {'x': 85, 'y': 20, 'w': 10, 'h': 10, 'vx': 10}\ncoin = {'x': 90, 'y': 20, 'w': 10, 'h': 10}\nwall_right = 100\n\nfor frame in range(1, 5):\n    ball['x'] += ball['vx']  # UPDATE\n    if ball['x'] + ball['w'] >= wall_right:\n        ball['vx'] = -ball['vx']  # RULE: edge reversal\n    hit = rects_collide(ball, coin)  # COLLISION\n    print(f'Frame {frame}: x={ball[\"x\"]}, vx={ball[\"vx\"]}, coin_hit={hit}')",
+        "expected_output": "Frame 1: x=95, vx=-10, coin_hit=True\nFrame 2: x=85, vx=-10, coin_hit=True\nFrame 3: x=75, vx=-10, coin_hit=False\nFrame 4: x=65, vx=-10, coin_hit=False",
+        "pitfall": "Forgetting to clear the screen (`screen.fill(...)`) at the start of each Draw step, leaving smeared ghost trails behind every moving object—or running without `clock.tick(60)`, causing the game to run at uncontrollable hardware speeds! Also remember: 'runs with no syntax error' does NOT mean the game rule is logically right.",
+        "rep": {
+          "title": "AABB Rectangle Collision Rep",
+          "prompt": "Implement rects_collide(x1, y1, w1, h1, x2, y2, w2, h2) returning True if two rectangles overlap (x1 < x2 + w2 and x1 + w1 > x2 and y1 < y2 + h2 and y1 + h1 > y2), else False. Assert non-overlapping boxes return False. Store rects_collide(10, 10, 30, 30, 25, 25, 30, 30) in 'collided'.",
+          "starter": "def rects_collide(x1, y1, w1, h1, x2, y2, w2, h2):\n    # TODO: return True if the two AABB rectangles overlap, else False\n    pass\n\nassert rects_collide(0, 0, 10, 10, 20, 20, 10, 10) is False\nassert rects_collide(0, 0, 10, 10, 5, 5, 10, 10) is True\ncollided = \nprint(collided)",
+          "test_var": "collided",
+          "expected_val": "True",
+          "title_es": "Repetición: Colisión de Rectángulos (AABB)",
+          "prompt_es": "Implementa rects_collide(x1, y1, w1, h1, x2, y2, w2, h2) devolviendo True si los dos rectángulos se superponen (x1 < x2 + w2 and x1 + w1 > x2 and y1 < y2 + h2 and y1 + h1 > y2), si no False. Verifica que cajas separadas devuelvan False. Guarda rects_collide(10, 10, 30, 30, 25, 25, 30, 30) en 'collided'."
+        },
+        "quiz": {
+          "question": "In the standard game loop (`INPUT → UPDATE → RULES/COLLISION → DRAW`), why does reversing velocity (`vx = -vx`) make a ball bounce off a wall?",
+          "options": [
+            "It resets the ball back to coordinate `(0, 0)`",
+            "Movement is repeated math (`x += vx` every frame), so flipping the sign of `vx` reverses the direction added to `x` on every subsequent frame",
+            "Pygame deletes the ball and creates a reversed copy",
+            "It pauses `clock.tick(60)`"
+          ],
+          "answer": 1,
+          "explanation": "Because every frame adds `vx` to `x`, multiplying `vx` by `-1` changes positive rightward motion (`+5` px/frame) into negative leftward motion (`-5` px/frame) smoothly without teleporting the ball.",
+          "question_es": "En el bucle de juego estándar (`ENTRADA → ACTUALIZACIÓN → REGLAS/COLISIÓN → DIBUJO`), ¿por qué invertir la velocidad (`vx = -vx`) hace rebotar una pelota en la pared?",
+          "options_es": [
+            "Reinicia la pelota a la coordenada `(0, 0)`",
+            "El movimiento es matemática repetida (`x += vx` en cada fotograma), así que invertir el signo de `vx` cambia la dirección sumada a `x` en los siguientes fotogramas",
+            "Pygame elimina la pelota y crea una copia invertida",
+            "Pausa `clock.tick(60)`"
+          ],
+          "explanation_es": "Como cada fotograma suma `vx` a `x`, cambiar el signo de `vx` convierte el avance a la derecha (`+5`) en retroceso a la izquierda (`-5`) de manera fluida."
+        },
+        "title_es": "Cómo Piensan los Juegos: Estado, Bucle de Juego, FPS y Colisión de Rectángulos",
+        "why_es": "Todo videojuego—desde Collect the Coins y Pong hasta títulos 3D—funciona con el mismo latido: leer entradas, actualizar el estado matemático, revisar colisiones y redibujar la pantalla 60 veces por segundo. Python impulsa laboratorios de aprendizaje (Pygame) y herramientas reales de estudios (pipelines, automatización y pruebas).",
+        "concept_es": "El **Bucle de Juego** universal: `while running:` ejecuta **ENTRADA** (`pygame.event.get()`, `pygame.key.get_pressed()`) → **ACTUALIZACIÓN** (mover posiciones con velocidad) → **REGLAS / COLISIONES** (`player.colliderect(coin)`, rebote `vx = -vx`) → **DIBUJO** (`screen.fill()`, `pygame.display.flip()`) → **TIEMPO** (`clock.tick(60)` a 60 FPS). El **Estado del Juego** abarca cada dato vivo (`x, y, vx, vy, score, running`). `pygame.Rect(x, y, w, h)` usa colisión AABB.",
+        "pitfall_es": "¡Olvidar limpiar la pantalla (`screen.fill(...)`) al inicio de cada dibujo dejando estelas fantasma, o no usar `clock.tick(60)` haciendo que el juego corra sin control! Y recuerda: 'corre sin errores de sintaxis' NO significa que la lógica del juego sea correcta.",
+        "book_ref": {
+          "gaddis_chapter": 4,
+          "gaddis_section": "Ch 4 (4.2), Ch 3 (3.5) & Ch 10 (10.2)",
+          "title": "While Loops, Compound Conditions & Stateful Game Entities",
+          "explanation": "Gaddis establishes condition-controlled while loops, compound boolean checks, and class-based object state. Pygame unites all three inside a real-time frame loop where each entity tracks its own position, velocity, and collision bounding box.",
+          "explanation_es": "Gaddis establece bucles while controlados por condición, expresiones booleanas compuestas y estado en clases. Pygame reúne los tres elementos dentro de un bucle en tiempo real donde cada entidad controla su posición, velocidad y caja de colisión."
+        },
+        "breakdown": {
+          "analogy": "Think of a flipbook cartoon. Each page is one **frame** (`clock.tick(60)` flips 60 pages per second). Moving the drawing 5 pixels to the right on every page creates the illusion of smooth motion—game movement is simply repeated arithmetic.",
+          "analogy_es": "Piensa en un folioscopio animado (flipbook). Cada página es un **fotograma** (`clock.tick(60)` pasa 60 páginas por segundo). Desplazar el dibujo 5 píxeles en cada página crea la ilusión de movimiento fluido: mover un personaje es simplemente aritmética repetida.",
+          "steps": [
+            "1. Setup (Before Loop): Initialize window, clock, starting coordinates, velocities, and `running = True`.",
+            "2. INPUT: Poll events (`QUIT`, key presses) to see what the player is doing right now.",
+            "3. UPDATE & RULES: Add velocity to position (`x += vx`), bounce at edges, and test `player.colliderect(target)`.",
+            "4. DRAW & TICK: Wipe screen (`screen.fill`), draw updated shapes, flip buffer (`pygame.display.flip`), and pace with `clock.tick(60)`."
+          ],
+          "steps_es": [
+            "1. Configuración (Antes del Bucle): Inicializa ventana, reloj, coordenadas iniciales, velocidades y `running = True`.",
+            "2. ENTRADA: Lee eventos (`QUIT`, teclas presionadas) para saber qué hace el jugador.",
+            "3. ACTUALIZACIÓN Y REGLAS: Suma velocidad a la posición (`x += vx`), rebota en bordes y comprueba `colliderect`.",
+            "4. DIBUJO Y RELOJ: Limpia pantalla (`screen.fill`), dibuja formas, muestra el fotograma (`flip`) y regula con `clock.tick(60)`."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Hitboxes vs. Sprites & Double Buffering (`pygame.display.flip()`)",
+          "detail": "Even when a game renders a detailed spaceship or coin sprite, the engine checks collisions against invisible `pygame.Rect` hitboxes because 4 integer comparisons run in nanoseconds! Likewise, `pygame.display.flip()` implements double buffering: shapes are drawn onto a hidden back buffer first and swapped to the monitor in one instant so the player never sees half-drawn flickering frames.",
+          "detail_es": "Incluso cuando un juego dibuja naves o personajes detallados, el motor comprueba colisiones usando cajas invisibles `pygame.Rect` porque 4 comparaciones enteras tardan nanosegundos. Además, `pygame.display.flip()` aplica doble búfer: dibuja en memoria oculta y muestra el cuadro completo de golpe para evitar parpadeos."
+        }
+      },
+      {
+        "id": "15-2",
+        "num": "15.2",
+        "title": "Changing the Rules: Lives, Dynamic Difficulty & Gravity Physics",
+        "why": "Reading an existing game is step one—designing new mechanics (lives, escalating challenge, gravity) is how developers turn a static demo into a real playable game. Understanding position vs. velocity lets you simulate realistic jumping and falling like Flappy Bird.",
+        "concept": "**Resource State**: initialize `lives = 3` BEFORE the game loop; inside the loop decrement on miss (`lives -= 1`) and transition (`if lives <= 0: game_over = True`). **Dynamic Difficulty**: escalate speed or spawn rate as score rises (`if score >= 10: fall_speed = 8`), always capping the maximum so the game remains fair. **Direct Position vs. Gravity Physics**: Catch the Stars uses constant speed (`y += fall_speed`), while Flappy Bird changes **velocity** via gravity (`vy += gravity; y += vy`), and a flap key resets velocity upward (`vy = -8`).",
+        "code": "# Gravity Physics Simulation (Flappy Bird style) + Lives & Difficulty Rules\ny, vy, gravity = 100, 0, 2\nfor frame in range(1, 5):\n    if frame == 3:\n        vy = -6  # Player pressed FLAP!\n    vy += gravity\n    y += vy\n    print(f'Frame {frame}: vy={vy:>2}, y={y}')\n\nlives = 3\nfor missed in [True, False, True, True]:\n    if missed:\n        lives -= 1\ngame_over = lives <= 0\nprint(f'Lives left: {lives} | Game Over: {game_over}')",
+        "expected_output": "Frame 1: vy= 2, y=102\nFrame 2: vy= 4, y=106\nFrame 3: vy=-4, y=102\nFrame 4: vy=-2, y=100\nLives left: 0 | Game Over: True",
+        "pitfall": "Initializing `lives = 3` INSIDE the `while running:` loop! That resets lives back to 3 sixty times per second so the player can never lose. Also remember to test edge cases after every single mechanic change—never modify five mechanics at once without testing.",
+        "rep": {
+          "title": "Gravity Physics Velocity Accumulator Rep",
+          "prompt": "Write simulate_fall(y, vy, gravity, frames) that repeats `frames` times: add gravity to vy (`vy += gravity`), then add vy to y (`y += vy`), and return the final y. Assert simulate_fall(0, 0, 2, 1) == 2 and simulate_fall(0, 0, 2, 2) == 6. Store simulate_fall(10, 0, 2, 3) in 'final_y'.",
+          "starter": "def simulate_fall(y, vy, gravity, frames):\n    # TODO: loop `frames` times updating vy += gravity, then y += vy; return y\n    pass\n\nassert simulate_fall(0, 0, 2, 1) == 2\nassert simulate_fall(0, 0, 2, 2) == 6\nfinal_y = \nprint(final_y)",
+          "test_var": "final_y",
+          "expected_val": 22,
+          "title_es": "Repetición: Acumulador de Física de Gravedad",
+          "prompt_es": "Escribe simulate_fall(y, vy, gravity, frames) que repita `frames` veces: suma gravity a vy (`vy += gravity`), luego suma vy a y (`y += vy`) y retorna y. Verifica simulate_fall(0, 0, 2, 1) == 2 y simulate_fall(0, 0, 2, 2) == 6. Guarda simulate_fall(10, 0, 2, 3) en 'final_y'."
+        },
+        "quiz": {
+          "question": "In a game like Flappy Bird, what is the key difference between changing position directly (`y += 5`) versus using velocity + gravity (`vy += gravity; y += vy`)?",
+          "options": [
+            "They produce identical constant-speed movement",
+            "Direct position changes move at constant speed, whereas gravity changes velocity over time—creating smooth acceleration while falling and an arc when jumping",
+            "Gravity only moves objects horizontally along the x-axis",
+            "Velocity disables collision detection"
+          ],
+          "answer": 1,
+          "explanation": "With constant `y += 5`, an object falls at the exact same speed forever. Adding `gravity` to `vy` each frame creates realistic acceleration downward and a natural parabolic arc when a jump sets `vy` negative.",
+          "question_es": "En un juego como Flappy Bird, ¿cuál es la diferencia clave entre cambiar la posición directamente (`y += 5`) frente a usar velocidad + gravedad (`vy += gravity; y += vy`)?",
+          "options_es": [
+            "Producen exactamente el mismo movimiento a velocidad constante",
+            "Cambiar la posición directamente mueve a velocidad constante, mientras la gravedad altera la velocidad con el tiempo creando aceleración al caer y un arco suave al saltar",
+            "La gravedad solo mueve objetos en el eje x",
+            "La velocidad desactiva las colisiones"
+          ],
+          "explanation_es": "Con `y += 5` el objeto cae siempre igual. Sumar `gravity` a `vy` en cada fotograma genera aceleración real hacia abajo y un arco parabólico natural al saltar con `vy` negativa."
+        },
+        "title_es": "Cambiar las Reglas: Vidas, Dificultad Dinámica y Física de Gravedad",
+        "why_es": "Leer un juego existente es el primer paso; diseñar mecánicas nuevas (vidas, dificultad progresiva, gravedad) convierte una demo en un juego real. Distinguir posición de velocidad permite simular saltos y caídas realistas como en Flappy Bird.",
+        "concept_es": "**Estado de recursos**: inicializa `lives = 3` ANTES del bucle; dentro del bucle resta al fallar (`lives -= 1`) y cambia estado (`if lives <= 0: game_over = True`). **Dificultad dinámica**: aumenta la velocidad al subir el puntaje (`if score >= 10: fall_speed = 8`) respetando un tope justo. **Posición vs Gravedad**: Catch the Stars usa velocidad fija (`y += fall_speed`), mientras Flappy Bird actualiza la **velocidad** por gravedad (`vy += gravity; y += vy`) y saltar reinicia `vy = -8`.",
+        "pitfall_es": "¡Inicializar `lives = 3` DENTRO del bucle `while running:`! Eso reinicia las vidas a 3 sesenta veces por segundo haciendo imposible perder. Además, haz un solo cambio de mecánica a la vez y prueba sus casos límite.",
+        "book_ref": {
+          "gaddis_chapter": 4,
+          "gaddis_section": "Ch 3 (3.4), Ch 4 (4.4) & Ch 5 (5.8)",
+          "title": "State Transitions, Running Accumulators & Incremental Testing",
+          "explanation": "Gaddis shows how accumulator variables update state across loop iterations (Section 4.4) and how `if-elif-else` chains select tiered rules (Section 3.2). Game physics applies two coupled accumulators—velocity accumulating gravity, and position accumulating velocity.",
+          "explanation_es": "Gaddis explica cómo los acumuladores actualizan el estado en cada iteración (Sección 4.4) y cómo las cadenas `if-elif-else` aplican reglas escalonadas (Sección 3.2). La física de juegos acopla dos acumuladores: velocidad acumulando gravedad y posición acumulando velocidad."
+        },
+        "breakdown": {
+          "analogy": "Think of tossing a ball straight up in the air. Your hand gives it an upward kick (negative `vy` on a computer screen where y grows downward). Gravity pulls down every split second, slowing its rise to zero before accelerating it faster and faster back down.",
+          "analogy_es": "Piensa en lanzar una pelota hacia arriba. Tu mano le da un impulso inicial (`vy` negativa en pantalla donde y crece hacia abajo). La gravedad tira hacia abajo cada instante, frenando la subida hasta cero y luego acelerando la caída cada vez más rápido.",
+          "steps": [
+            "1. Plan Before Editing: Write down the new state variable (`lives`), what triggers changes (`star_is_missed`), and where it lives (setup vs loop).",
+            "2. Guard State Transitions: Check `if lives <= 0: game_over = True` and prevent negative lives or unplayable infinite speeds.",
+            "3. Euler Integration (Physics): Update velocity first (`vy += gravity`), then update position (`y += vy`) every frame.",
+            "4. Controlled Testing: Test original game → change ONE rule → predict result → run normal & edge cases."
+          ],
+          "steps_es": [
+            "1. Planear Antes de Editar: Define la nueva variable (`lives`), qué la cambia (`star_is_missed`) y dónde vive (inicio vs bucle).",
+            "2. Proteger Transiciones: Comprueba `if lives <= 0: game_over = True` y evita velocidades imposibles de jugar.",
+            "3. Física Paso a Paso: Actualiza primero la velocidad (`vy += gravity`) y luego la posición (`y += vy`) en cada cuadro.",
+            "4. Prueba Controlada: Prueba el juego base → cambia UNA regla → predice → prueba casos normales y límite."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Semi-Implicit Euler Integration & Frame-Rate Independence",
+          "detail": "Updating `vy += gravity` BEFORE `y += vy` is known in physics engines as Semi-Implicit (Symplectic) Euler integration—it stays much more numerically stable in games than updating position first. In production engines (Unity, Unreal, Godot), developers also multiply velocity by `dt` (delta time since last frame) so physics runs identically on 60Hz and 144Hz monitors.",
+          "detail_es": "Actualizar `vy += gravity` ANTES de `y += vy` se llama integración de Euler semi-implícita en motores físicos y es mucho más estable numéricamente. En motores profesionales (Unity, Unreal, Godot), también se multiplica por `dt` (tiempo entre cuadros) para que la física sea idéntica en monitores de 60Hz y 144Hz."
+        }
+      }
+    ]
+  },
+  {
+    "num": 16,
+    "code_module": "Module 13.1 & 13.2",
+    "title": "Software Development: Event-Driven GUIs & Full CRUD",
+    "icon": "🖥️",
+    "prof_source": "Prof. Jade Cao (CCCC) — Lecture_Module13.1 & 13.2_software_dev / Tony Gaddis (6th Ed.) Ch 13 (GUI)",
+    "desc": "From console scripts to interactive desktop software: event-driven Tkinter architecture (widgets, callbacks, mainloop), building a Game Backlog Manager with complete CRUD (Create, Read, Update, Delete), non-destructive search/filtering, and disciplined AI-assisted development.",
+    "title_es": "Módulo 13.1 y 13.2: Desarrollo de Software — GUIs Orientadas a Eventos y CRUD Completo",
+    "desc_es": "De scripts de consola a software interactivo de escritorio: arquitectura orientada a eventos en Tkinter (widgets, callbacks, mainloop), gestor de videojuegos con CRUD completo (Crear, Leer, Actualizar, Eliminar), filtrado no destructivo y desarrollo asistido por IA con rigor.",
+    "sections": [
+      {
+        "id": "16-1",
+        "num": "16.1",
+        "title": "Event-Driven Architecture, Tkinter Widgets & Callbacks",
+        "why": "Real users don't want to answer sequential `input()` prompts in a black terminal—they click buttons, pick dropdowns, and type into forms in any order. Event-driven GUIs invert control: your program builds widgets, wires callback functions, and waits inside `mainloop()` for user events.",
+        "concept": "**Console flow**: `input() → logic → print()`. **GUI flow**: `user event → callback function → read widget/state → validate & run logic → update UI`. **Tkinter Toolbox**: `tk.Tk()` (root window), `Label` (text), `Entry` (1-line input), `Button(command=callback)` (action trigger), `Listbox` (selectable list), `ttk.Combobox` (dropdown), `pack()` / `grid()` (layout), `messagebox.showwarning()` (alerts), and `root.mainloop()` (event loop). Always validate user input with `.strip()` before storing it in application state.",
+        "code": "# Pure-Python simulation of Game Backlog Manager v0.1 (Tkinter Create + Read callback)\ngames = []  # Application state\nlistbox_display = []  # Mirrors tk.Listbox UI\n\ndef add_game_callback(raw_title, platform, status):\n    title = raw_title.strip()\n    if not title:\n        return 'WARN: Missing title'\n    record = {'title': title, 'platform': platform, 'status': status}\n    games.append(record)\n    listbox_display.append(f'{title} | {platform} | {status}')\n    return 'ADDED'\n\nprint(add_game_callback('   ', 'PC', 'Playing'))\nprint(add_game_callback('  Hades  ', 'PC', 'Playing'))\nprint('Listbox UI:', listbox_display)",
+        "expected_output": "WARN: Missing title\nADDED\nListbox UI: ['Hades | PC | Playing']",
+        "pitfall": "Writing `tk.Button(root, text='Add', command=add_game())` with parentheses! Adding `()` calls `add_game` IMMEDIATELY when building the window and passes its return value (`None`) to `command`, so clicking the button later does nothing. Always pass the function reference without parentheses: `command=add_game`.",
+        "rep": {
+          "title": "GUI Callback Validation (Create) Rep",
+          "prompt": "Write add_game(games, title, platform, status) that strips whitespace from title. If empty, return False without appending; otherwise append {'title': clean_title, 'platform': platform, 'status': status} to games and return True. Add '  Hades  ', '   ', and 'Portal'. Store len(games) in 'added_count'.",
+          "starter": "def add_game(games, title, platform, status):\n    # TODO: strip title; reject blanks (return False); else append dict and return True\n    pass\n\ngames = []\nassert add_game(games, '  Hades  ', 'PC', 'Playing') is True\nassert add_game(games, '   ', 'Switch', 'Want to Play') is False\nassert add_game(games, 'Portal', 'PC', 'Finished') is True\nadded_count = \nprint(added_count)",
+          "test_var": "added_count",
+          "expected_val": 2,
+          "title_es": "Repetición: Validación de Callback GUI (Crear)",
+          "prompt_es": "Escribe add_game(games, title, platform, status) que limpie espacios en title. Si queda vacío devuelve False sin agregar; si no agrega {'title': clean_title, 'platform': platform, 'status': status} a games y devuelve True. Agrega '  Hades  ', '   ' y 'Portal'. Guarda len(games) en 'added_count'."
+        },
+        "quiz": {
+          "question": "Why must you write `tk.Button(root, text='Add Game', command=add_game)` WITHOUT parentheses after `add_game`?",
+          "options": [
+            "Tkinter does not support calling functions",
+            "Without parentheses you pass the function reference as a callback to run WHEN clicked; with `()` Python executes it immediately during setup and assigns `None` to `command`",
+            "Parentheses cause a SyntaxError in Python 3.12",
+            "Callbacks can only be written inside `mainloop()`"
+          ],
+          "answer": 1,
+          "explanation": "In Python, functions are first-class objects. `command=add_game` hands Tkinter the function object to invoke later when the user clicks the button.",
+          "question_es": "¿Por qué debes escribir `tk.Button(root, text='Add Game', command=add_game)` SIN paréntesis después de `add_game`?",
+          "options_es": [
+            "Tkinter no permite ejecutar funciones",
+            "Sin paréntesis pasas la referencia de la función como callback para ejecutarse AL hacer clic; con `()` Python la ejecuta de inmediato al construir la ventana y asigna `None`",
+            "Los paréntesis producen SyntaxError en Python 3.12",
+            "Los callbacks solo pueden declararse dentro de `mainloop()`"
+          ],
+          "explanation_es": "En Python las funciones son objetos de primera clase. `command=add_game` entrega a Tkinter la función para llamarla únicamente cuando el usuario presiona el botón."
+        },
+        "title_es": "Arquitectura Orientada a Eventos, Widgets Tkinter y Callbacks",
+        "why_es": "Los usuarios reales no desean responder preguntas secuenciales con `input()` en una terminal negra: hacen clic en botones, eligen listas desplegables y llenan formularios en cualquier orden. Las GUIs orientadas a eventos invierten el control: creas widgets, conectas callbacks y esperas eventos en `mainloop()`.",
+        "concept_es": "**Flujo consola**: `input() → lógica → print()`. **Flujo GUI**: `evento de usuario → callback → leer widgets/estado → validar y ejecutar lógica → actualizar interfaz`. **Caja Tkinter**: `tk.Tk()` (ventana), `Label`, `Entry`, `Button(command=callback)`, `Listbox`, `ttk.Combobox`, `pack()`/`grid()`, `messagebox` y `root.mainloop()`. Valida siempre las entradas con `.strip()` antes de guardarlas en el estado.",
+        "pitfall_es": "¡Escribir `tk.Button(root, text='Add', command=add_game())` con paréntesis! Los paréntesis ejecutan `add_game` AL INSTANTE al construir la ventana y dejan `command=None`, así que el botón nunca hará nada al presionarlo. Pasa siempre la referencia sin paréntesis: `command=add_game`.",
+        "book_ref": {
+          "gaddis_chapter": 13,
+          "gaddis_section": "Sections 13.1 – 13.6",
+          "title": "Graphical User Interfaces with Tkinter, Widgets & Callbacks",
+          "explanation": "Gaddis Chapter 13 introduces event-driven programming with `tkinter`, constructing a root window, organizing widgets with `pack()` and `grid()`, reading `Entry` inputs, wiring `Button` callbacks, displaying `messagebox` alerts, and starting `mainloop()`.",
+          "explanation_es": "El Capítulo 13 de Gaddis introduce la programación orientada a eventos con `tkinter`, creando ventanas raíz, organizando widgets con `pack()` y `grid()`, leyendo campos `Entry`, conectando callbacks en `Button`, alertas `messagebox` y el bucle `mainloop()`."
+        },
+        "breakdown": {
+          "analogy": "Think of a restaurant call button on your table. You don't stand in the kitchen waiting step-by-step. You press the button (user event), which triggers the server (callback function) to check your request, update the order ticket (state), and bring your food (UI update).",
+          "analogy_es": "Piensa en un timbre de mesa en un restaurante. No haces fila en la cocina paso a paso. Presionas el botón (evento), lo que activa al mesero (callback) para leer tu pedido, actualizar la comanda (estado) y traerte el plato (actualización de UI).",
+          "steps": [
+            "1. Create Root Window: `root = tk.Tk()` initializes the OS window and event queue.",
+            "2. Build & Place Widgets: Instantiate `Label`, `Entry`, `Combobox`, `Button`, `Listbox` and arrange via `.grid(row=..., column=...)`.",
+            "3. Wire Callback: Bind `command=add_game` (no `()`) to validate `.strip()`, append to `games`, and insert into `game_list`.",
+            "4. Start Event Loop: Call `root.mainloop()` so the window stays alive listening for clicks and keystrokes."
+          ],
+          "steps_es": [
+            "1. Ventana Raíz: `root = tk.Tk()` inicializa la ventana y la cola de eventos.",
+            "2. Construir Widgets: Crea `Label`, `Entry`, `Combobox`, `Button`, `Listbox` y ubícalos con `.grid(row=..., column=...)`.",
+            "3. Conectar Callback: Enlaza `command=add_game` (sin `()`) para validar `.strip()`, agregar a `games` y mostrar en `game_list`.",
+            "4. Iniciar Bucle: Llama `root.mainloop()` para que la app permanezca activa esperando eventos."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Inversion of Control (IoC) & Single-Threaded GUI Event Loops",
+          "detail": "In console scripts, YOUR code controls the clock (`input()` blocks until Enter). In GUI frameworks (Tkinter, React, iOS UIKit, Android), the framework owns the event loop (`mainloop()`). This is Inversion of Control: the framework calls YOUR callbacks when events fire. That is also why long blocking loops inside a callback freeze the entire window!",
+          "detail_es": "En scripts de consola, TU código controla el flujo. En frameworks GUI (Tkinter, React, UIKit), el framework controla el bucle de eventos (`mainloop()`): esto se llama Inversión de Control. El framework invoca tus callbacks cuando ocurren eventos—por eso un bucle largo dentro de un callback congela toda la ventana."
+        }
+      },
+      {
+        "id": "16-2",
+        "num": "16.2",
+        "title": "Prototype to Product: Complete CRUD, Non-Destructive Filtering & AI Review Discipline",
+        "why": "A v0.1 prototype that only adds items isn't a finished product—users need to edit mistakes, delete entries safely, and search/filter without wiping out their data. Turning a prototype into reliable software requires full CRUD, defensive selection guards, and disciplined review of any AI-generated code.",
+        "concept": "**CRUD** = **C**reate (add), **R**ead (view/search/filter), **U**pdate (modify existing record by index), **D**elete (`games.pop(index)`). **Defensive Selection Guard**: always check `selected = game_list.curselection(); if not selected: return` so clicking Update/Delete with nothing selected never crashes! **Data vs. Display**: filtering (`matches = [g for g in games if g['status'] == 'Playing']`) updates the UI view (`refresh_list(matches)`) WITHOUT modifying the master `games` list. **AI Discipline**: fast prototype ≠ finished product—request small scoped edits, read every line, and verify edge cases yourself. As apps grow, group state + callbacks inside `class GameTrackerApp`.",
+        "code": "# Complete CRUD State + Non-Destructive Filtering (Data vs. Display)\ngames = [\n    {'title': 'Hades', 'platform': 'PC', 'status': 'Playing'},\n    {'title': 'Portal', 'platform': 'PC', 'status': 'Finished'},\n    {'title': 'Zelda', 'platform': 'Switch', 'status': 'Playing'},\n]\n\n# UPDATE record 0 safely\ngames[0]['status'] = 'Finished'\n\n# NON-DESTRUCTIVE FILTER (view changes, master list stays intact!)\nplaying_view = [g['title'] for g in games if g['status'] == 'Playing']\nprint('Filtered view (Playing):', playing_view)\nprint('Master data count intact:', len(games))",
+        "expected_output": "Filtered view (Playing): ['Zelda']\nMaster data count intact: 3",
+        "pitfall": "Overwriting the master list during a filter (`games = [g for g in games if ...]`)! That permanently destroys every non-matching record so clicking 'Show All' can never bring them back. Also beware updating `games` in RAM without calling `refresh_list()`, leaving the screen out of sync with the data.",
+        "rep": {
+          "title": "Non-Destructive CRUD Filter Rep",
+          "prompt": "Write filter_by_status(games, target_status) that returns a list of game 'title' strings where g['status'] == target_status WITHOUT modifying the original games list. Store filter_by_status(games, 'Playing') in 'filtered_titles'.",
+          "starter": "def filter_by_status(games, target_status):\n    # TODO: return list of titles matching target_status without mutating games\n    pass\n\ngames = [\n    {'title': 'Hades', 'status': 'Playing'},\n    {'title': 'Portal', 'status': 'Finished'},\n    {'title': 'Zelda', 'status': 'Playing'},\n]\nfiltered_titles = \nassert len(games) == 3, 'Master list must remain intact!'\nprint(filtered_titles)",
+          "test_var": "filtered_titles",
+          "expected_val": "['Hades', 'Zelda']",
+          "title_es": "Repetición: Filtrado CRUD No Destructivo",
+          "prompt_es": "Escribe filter_by_status(games, target_status) que devuelva una lista con los títulos ('title') donde g['status'] == target_status SIN modificar la lista original games. Guarda filter_by_status(games, 'Playing') en 'filtered_titles'."
+        },
+        "quiz": {
+          "question": "Why should a Search or Filter button pass a temporary `matches` list to `refresh_list(matches)` instead of reassigning the master `games` list?",
+          "options": [
+            "Python lists cannot be reassigned inside functions",
+            "Reassigning `games` permanently erases the hidden records; keeping master data separate from the displayed view lets the user switch back to 'Show All' safely",
+            "Filtering makes the Listbox font larger",
+            "Tkinter automatically deletes filtered dictionaries"
+          ],
+          "answer": 1,
+          "explanation": "Separating authoritative application data (`games`) from the rendered view (`matches`) ensures filtering is non-destructive and reversible.",
+          "question_es": "¿Por qué un botón de Búsqueda o Filtro debe pasar una lista temporal `matches` a `refresh_list(matches)` en lugar de sobrescribir la lista maestra `games`?",
+          "options_es": [
+            "Las listas en Python no pueden reasignarse dentro de funciones",
+            "Sobrescribir `games` borra permanentemente los registros ocultos; separar los datos maestros de la vista permite volver a 'Ver Todos' sin perder nada",
+            "Filtrar aumenta el tamaño de fuente del Listbox",
+            "Tkinter elimina automáticamente los diccionarios filtrados"
+          ],
+          "explanation_es": "Separar la fuente de verdad (`games`) de la vista filtrada (`matches`) garantiza que filtrar sea no destructivo y reversible."
+        },
+        "title_es": "De Prototipo a Producto: CRUD Completo, Filtrado No Destructivo y Disciplina con IA",
+        "why_es": "Un prototipo v0.1 que solo agrega registros no es un producto terminado: los usuarios necesitan editar errores, borrar con seguridad y filtrar sin perder sus datos. Convertir un prototipo en software confiable exige CRUD completo, guardas defensivas y revisión crítica del código asistido por IA.",
+        "concept_es": "**CRUD** = **C**rear (agregar), **L**eer (ver/filtrar), **A**ctualizar (modificar por índice), **B**orrar (`games.pop(index)`). **Guarda defensiva**: comprueba siempre `selected = game_list.curselection(); if not selected: return` para evitar caídas si no hay selección. **Datos vs. Vista**: filtrar (`[g for g in games if ...]`) cambia lo mostrado con `refresh_list(matches)` SIN borrar la lista maestra `games`. **Disciplina con IA**: prototipo rápido ≠ producto terminado; pide cambios pequeños, lee cada línea y prueba casos límite.",
+        "pitfall_es": "¡Sobrescribir la lista maestra al filtrar (`games = [g for g in games if ...]`)! Eso borra para siempre los registros ocultos y 'Mostrar Todos' ya no podrá recuperarlos. También evita modificar `games` sin llamar a `refresh_list()`, dejando la pantalla desincronizada.",
+        "book_ref": {
+          "gaddis_chapter": 13,
+          "gaddis_section": "Sections 13.7 – 13.9 & 10.2",
+          "title": "Listbox Selection, Application State & OOP GUI Architecture",
+          "explanation": "Gaddis covers Listbox selection events (`curselection()`), updating widgets dynamically, and encapsulating GUI state and methods inside an application class (`class GameTrackerApp`) as projects grow beyond simple scripts.",
+          "explanation_es": "Gaddis cubre la selección en Listbox (`curselection()`), la actualización dinámica de widgets y la encapsulación de estado y callbacks dentro de una clase de aplicación (`class GameTrackerApp`) cuando el proyecto crece."
+        },
+        "breakdown": {
+          "analogy": "Think of putting colored sunglasses on while looking at a bookshelf. The sunglasses filter what you see right now (the Display View), without throwing any books off the actual shelf (the Master Data).",
+          "analogy_es": "Piensa en ponerte gafas de filtro mientras miras un librero. Las gafas filtran lo que ves en ese instante (la Vista), sin tirar ningún libro fuera del estante real (los Datos Maestros).",
+          "steps": [
+            "1. Guard Selection: Always check `if not selected:` before indexing `selected[0]` on Update or Delete.",
+            "2. Mutate Authoritative State: Update `games[index][...]` or remove with `games.pop(index)`.",
+            "3. Refresh UI from State: Call `refresh_list()` so the Listbox always reflects ground truth.",
+            "4. Non-Destructive Read & Edge Testing: Filter into a new list, test empty/whitespace/no-selection edge cases, and review any AI diff line by line."
+          ],
+          "steps_es": [
+            "1. Proteger Selección: Comprueba siempre `if not selected:` antes de usar `selected[0]` en Actualizar o Eliminar.",
+            "2. Mutar Estado Maestro: Actualiza `games[index][...]` o elimina con `games.pop(index)`.",
+            "3. Refrescar la UI: Llama a `refresh_list()` para que el Listbox muestre siempre el estado real.",
+            "4. Filtrado No Destructivo y Pruebas: Filtra en una nueva lista, prueba entradas vacías y sin selección, y revisa cada cambio sugerido por IA."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Model-View Separation & Scaling from Global Functions to `class GameTrackerApp`",
+          "detail": "In real software engineering (MVC / MVVM / React), the single golden rule of UI reliability is 'Single Source of Truth': data lives in the Model (`games`), and the View (`refresh_list`) is strictly a pure render of that data. When a Tkinter app grows past 4–5 callbacks, wrapping `self.games` and methods inside `class GameTrackerApp` eliminates fragile global variables.",
+          "detail_es": "En ingeniería de software profesional (MVC / MVVM / React), la regla de oro es la 'Fuente Única de Verdad': los datos viven en el Modelo (`games`) y la Vista (`refresh_list`) es una proyección de esos datos. Al crecer la app, agrupar `self.games` y métodos en `class GameTrackerApp` elimina variables globales frágiles."
+        }
+      }
+    ]
+  },
+  {
+    "num": 17,
+    "code_module": "Module 14.1",
+    "title": "Introduction to Algorithms: Search, Sort, Big-O & Recursion",
+    "icon": "🧩",
+    "prof_source": "Prof. Jade Cao (CCCC) — Lecture_Module14.1_Algorithm.ipynb / Tony Gaddis (6th Ed.) Ch 7 & Ch 12 (Recursion)",
+    "desc": "Classical computer science foundations: Linear vs. Binary Search, Bubble vs. Selection Sort, step-counting and Big-O growth intuition (O(1), O(log n), O(n), O(n²)), and Recursion vs. Iteration with base cases and recursive steps.",
+    "title_es": "Módulo 14.1: Introducción a Algoritmos — Búsqueda, Ordenamiento, Big-O y Recursión",
+    "desc_es": "Fundamentos clásicos de ciencias de la computación: Búsqueda Lineal vs. Binaria, Ordenamiento Burbuja vs. Selección, conteo de pasos e intuición Big-O (O(1), O(log n), O(n), O(n²)), y Recursión vs. Iteración con casos base y paso recursivo.",
+    "sections": [
+      {
+        "id": "17-1",
+        "num": "17.1",
+        "title": "Searching & Sorting Algorithms (Linear, Binary, Bubble & Selection)",
+        "why": "Two programs can produce the exact same answer while one takes 1 second and the other takes 10 hours. Studying classic searching and sorting algorithms trains you to trace step-by-step strategies, spot preconditions (like sorted data for binary search), and compare different approaches to the same problem.",
+        "concept": "**Linear Search**: checks items one by one from start to finish; works on ANY list (sorted or unsorted). **Binary Search**: requires a **sorted** list! Computes `middle = (low + high) // 2` and eliminates HALF the remaining items every step. **Bubble Sort**: repeatedly compares adjacent neighbors and swaps out-of-order pairs so larger values 'bubble' toward the end. **Selection Sort**: scans the unsorted portion to find `smallest_index` and swaps it directly into position `i`.",
+        "code": "# Binary Search trace on a sorted list\nnums = [1, 4, 7, 10, 13, 18, 22, 27, 31]\ntarget = 27\nlow, high, steps = 0, len(nums) - 1, 0\n\nwhile low <= high:\n    steps += 1\n    mid = (low + high) // 2\n    if nums[mid] == target:\n        print(f'Found {target} at index {mid} in {steps} steps!')\n        break\n    elif nums[mid] < target:\n        low = mid + 1\n    else:\n        high = mid - 1",
+        "expected_output": "Found 27 at index 7 in 3 steps!",
+        "pitfall": "Running Binary Search on an UNSORTED list! Binary search relies on order to discard half the list safely; on unsorted data it silently misses existing items. Also watch the loop condition: write `while low <= high:` (not `<`), or a single-element match when `low == high` gets skipped!",
+        "rep": {
+          "title": "Binary Search Algorithm Rep",
+          "prompt": "Implement binary_search(nums, target) on a sorted list using low=0, high=len(nums)-1, while low <= high, and mid=(low+high)//2. Return the index if found, else -1. Store binary_search([2, 5, 9, 14, 21, 30], 21) in 'found_idx'.",
+          "starter": "def binary_search(nums, target):\n    low = 0\n    high = len(nums) - 1\n    # TODO: write while low <= high loop returning mid index if found, else -1\n    return -1\n\nassert binary_search([1, 4, 7, 10, 13], 10) == 3\nassert binary_search([1, 4, 7, 10, 13], 5) == -1\nfound_idx = \nprint(found_idx)",
+          "test_var": "found_idx",
+          "expected_val": 4,
+          "title_es": "Repetición: Algoritmo de Búsqueda Binaria",
+          "prompt_es": "Implementa binary_search(nums, target) sobre una lista ordenada usando low=0, high=len(nums)-1, while low <= high y mid=(low+high)//2. Devuelve el índice si se encuentra o -1 si no. Guarda binary_search([2, 5, 9, 14, 21, 30], 21) en 'found_idx'."
+        },
+        "quiz": {
+          "question": "What critical precondition MUST be true before Binary Search can work reliably on a list?",
+          "options": [
+            "The list must contain only strings",
+            "The list must already be sorted in order",
+            "The list must have an even number of elements",
+            "The list must contain no numbers greater than 100"
+          ],
+          "answer": 1,
+          "explanation": "Binary search discards half the list on every comparison based on whether `nums[mid] < target` or `nums[mid] > target`. That elimination is only valid when the list is sorted.",
+          "question_es": "¿Qué precondición crítica DEBE cumplirse para que la Búsqueda Binaria funcione de manera confiable en una lista?",
+          "options_es": [
+            "La lista debe contener solo cadenas de texto",
+            "La lista debe estar ordenada previamente",
+            "La lista debe tener un número par de elementos",
+            "La lista no puede tener números mayores que 100"
+          ],
+          "explanation_es": "La búsqueda binaria descarta la mitad de la lista en cada paso según si `nums[mid]` es menor o mayor que el objetivo; eso solo es válido si los datos están ordenados."
+        },
+        "title_es": "Algoritmos de Búsqueda y Ordenamiento (Lineal, Binaria, Burbuja y Selección)",
+        "why_es": "Dos programas pueden dar exactamente el mismo resultado mientras uno tarda 1 segundo y otro 10 horas. Estudiar algoritmos clásicos de búsqueda y ordenamiento te entrena a rastrear estrategias paso a paso, verificar precondiciones y comparar soluciones al mismo problema.",
+        "concept_es": "**Búsqueda Lineal**: revisa uno por uno; funciona en CUALQUIER lista. **Búsqueda Binaria**: requiere una lista **ordenada**; calcula `middle = (low + high) // 2` y descarta la MITAD restante en cada paso. **Ordenamiento Burbuja**: compara e intercambia vecinos desordenados para que los mayores 'suban' al final. **Ordenamiento por Selección**: busca el índice del menor restante (`smallest_index`) y lo coloca directamente en la posición `i`.",
+        "pitfall_es": "¡Ejecutar Búsqueda Binaria en una lista DESORDENADA! Descartará la mitad equivocada y reportará que un dato existente no está. Además usa `while low <= high:` (no `<`) para no omitir el caso final donde `low == high`.",
+        "book_ref": {
+          "gaddis_chapter": 7,
+          "gaddis_section": "Sections 7.4, 7.7 & CS Algorithms Companion",
+          "title": "Searching Lists, Sorting Strategies & Algorithmic Tracing",
+          "explanation": "Gaddis covers sequential searching and processing lists (Chapter 7). Module 14.1 extends that foundation to classical CS algorithms—contrasting linear vs binary search and bubble vs selection sort through visual step-by-step tracing.",
+          "explanation_es": "Gaddis cubre búsqueda secuencial y procesamiento de listas (Capítulo 7). El Módulo 14.1 amplía esa base a algoritmos clásicos contrastando búsqueda lineal vs binaria y ordenamiento burbuja vs selección mediante rastreo paso a paso."
+        },
+        "breakdown": {
+          "analogy": "Think of looking up a word in a 1,000-page dictionary. Linear search reads page 1, page 2, page 3... Binary search opens straight to page 500, sees if your word comes before or after, and instantly rips away 500 pages in one glance!",
+          "analogy_es": "Piensa en buscar una palabra en un diccionario de 1,000 páginas. La búsqueda lineal lee página 1, página 2, página 3... La búsqueda binaria abre justo en la página 500, decide si está antes o después y descarta 500 páginas de un solo vistazo.",
+          "steps": [
+            "1. Linear Search: Loop through every item; return index on match (simple, works on unsorted data).",
+            "2. Binary Search: Track `low` and `high`; inspect `mid = (low + high) // 2`; move `low = mid + 1` or `high = mid - 1`.",
+            "3. Bubble Sort: Nested loops compare adjacent `nums[j] > nums[j + 1]` and swap neighbors.",
+            "4. Selection Sort: Outer loop fixes target slot `i`; inner loop locates `smallest_index` and performs one swap per pass."
+          ],
+          "steps_es": [
+            "1. Búsqueda Lineal: Recorre cada elemento; devuelve el índice al coincidir (funciona en listas sin ordenar).",
+            "2. Búsqueda Binaria: Controla `low` y `high`; inspecciona `mid = (low + high) // 2`; ajusta `low = mid + 1` o `high = mid - 1`.",
+            "3. Ordenamiento Burbuja: Bucles anidados comparan vecinos `nums[j] > nums[j + 1]` e intercambian.",
+            "4. Ordenamiento por Selección: El bucle externo fija la posición `i`; el interno busca `smallest_index` y hace un solo intercambio por pasada."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Python's Built-in Timsort (`list.sort()`) vs. Teaching Sorts",
+          "detail": "Bubble Sort and Selection Sort teach the mechanics of swaps, invariants, and nested loops, but they take O(n²) steps on large data. In real Python code, `list.sort()` and `sorted()` run **Timsort**—a hybrid of Merge Sort and Insertion Sort written in C that runs in O(n log n) worst-case and O(n) on nearly sorted data!",
+          "detail_es": "Burbuja y Selección enseñan la mecánica de intercambios y bucles anidados, pero requieren O(n²) pasos en grandes volúmenes. En código Python real, `list.sort()` y `sorted()` usan **Timsort**, un algoritmo híbrido en C que corre en O(n log n) en el peor caso y O(n) en datos casi ordenados."
+        }
+      },
+      {
+        "id": "17-2",
+        "num": "17.2",
+        "title": "Algorithm Efficiency (Big-O Notation) & Recursion vs. Iteration",
+        "why": "On 10 items, every algorithm feels instant. On 1,000,000 items, the difference between O(log n) (20 steps) and O(n²) (1,000,000,000,000 steps) is the difference between a snappy app and a frozen server. Recursion unlocks divide-and-conquer thinking where a problem shrinks into smaller copies of itself.",
+        "concept": "**Big-O Notation** describes how step count grows as input size `n` grows (it is a growth pattern, not an exact timer): **`O(1)`** Constant (`nums[0]`), **`O(log n)`** Logarithmic (Binary Search — halving each step), **`O(n)`** Linear (single loop / Linear Search), **`O(n²)`** Quadratic (nested loops / Bubble & Selection Sort). **Recursion**: a function calling itself. Every valid recursive function needs TWO parts: (1) a **Base Case** that stops calling, and (2) a **Recursive Case** that moves closer to the base case.",
+        "code": "# 1. Big-O growth comparison (Linear vs Binary worst-case on n=1024)\nn = 1024\nbinary_steps = 0\nremaining = n\nwhile remaining > 1:\n    remaining //= 2\n    binary_steps += 1\n\n# 2. Iterative vs. Recursive Factorial\ndef fact_iter(k):\n    res = 1\n    for i in range(1, k + 1):\n        res *= i\n    return res\n\ndef fact_rec(k):\n    if k <= 1:  # Base case\n        return 1\n    return k * fact_rec(k - 1)  # Recursive step\n\nprint(f'n={n}: Linear max={n} steps vs Binary max={binary_steps} steps')\nprint(f'Factorial(5) -> Iterative: {fact_iter(5)} | Recursive: {fact_rec(5)}')",
+        "expected_output": "n=1024: Linear max=1024 steps vs Binary max=10 steps\nFactorial(5) -> Iterative: 120 | Recursive: 120",
+        "pitfall": "Writing a recursive function WITHOUT a reachable base case (e.g., forgetting `if n <= 1: return 1`, or calling `factorial(n + 1)` instead of `n - 1`)! Python's call stack fills up and crashes with `RecursionError: maximum recursion depth exceeded`.",
+        "rep": {
+          "title": "Recursive Factorial Rep",
+          "prompt": "Write a recursive function factorial(n) with a base case returning 1 when n <= 1, and a recursive case returning n * factorial(n - 1). Assert factorial(0) == 1 and factorial(4) == 24. Store factorial(5) in 'fact_val'.",
+          "starter": "def factorial(n):\n    # TODO: write base case (n <= 1 -> return 1) and recursive step (n * factorial(n - 1))\n    pass\n\nassert factorial(0) == 1\nassert factorial(4) == 24\nfact_val = \nprint(fact_val)",
+          "test_var": "fact_val",
+          "expected_val": 120,
+          "title_es": "Repetición: Factorial Recursivo",
+          "prompt_es": "Escribe una función recursiva factorial(n) con un caso base que devuelva 1 cuando n <= 1, y un paso recursivo que devuelva n * factorial(n - 1). Verifica factorial(0) == 1 y factorial(4) == 24. Guarda factorial(5) en 'fact_val'."
+        },
+        "quiz": {
+          "question": "Searching 1,000,000 sorted records takes up to 1,000,000 checks with Linear Search O(n), but roughly how many checks with Binary Search O(log n)?",
+          "options": [
+            "500,000 checks",
+            "About 20 checks (because cutting 1,000,000 in half 20 times reaches 1)",
+            "1,000,000,000,000 checks",
+            "Exactly 1 check every time"
+          ],
+          "answer": 1,
+          "explanation": "Since 2^20 = 1,048,576, halving 1,000,000 items at most 20 times narrows the entire million-item dataset down to a single item!",
+          "question_es": "Buscar en 1,000,000 de registros ordenados toma hasta 1,000,000 de pasos con Búsqueda Lineal O(n), ¿pero cuántos pasos aproximados toma con Búsqueda Binaria O(log n)?",
+          "options_es": [
+            "500,000 pasos",
+            "Unos 20 pasos (porque dividir 1,000,000 a la mitad 20 veces llega a 1)",
+            "1,000,000,000,000 de pasos",
+            "Exactamente 1 paso siempre"
+          ],
+          "explanation_es": "Como 2^20 = 1,048,576, dividir un millón de elementos a la mitad a lo sumo 20 veces reduce todo el conjunto a un único elemento."
+        },
+        "title_es": "Eficiencia de Algoritmos (Notación Big-O) y Recursión vs. Iteración",
+        "why_es": "Con 10 datos todo parece instantáneo. Con 1,000,000 de datos, la diferencia entre O(log n) (20 pasos) y O(n²) (un billón de pasos) separa una app veloz de un servidor colgado. La recursión desbloquea el pensamiento divide-y-vencerás.",
+        "concept_es": "**Notación Big-O** describe cómo crece el número de pasos al crecer `n`: **`O(1)`** Constante (`nums[0]`), **`O(log n)`** Logarítmica (Búsqueda Binaria), **`O(n)`** Lineal (bucle simple), **`O(n²)`** Cuadrática (bucles anidados / Burbuja y Selección). **Recursión**: una función que se llama a sí misma; exige SIEMPRE dos piezas: (1) un **Caso Base** que detiene las llamadas y (2) un **Paso Recursivo** que acerca el problema al caso base.",
+        "pitfall_es": "¡Escribir una función recursiva SIN un caso base alcanzable (olvidar `if n <= 1: return 1` o avanzar en dirección contraria `n + 1`)! La pila de llamadas se desborda y Python falla con `RecursionError: maximum recursion depth exceeded`.",
+        "book_ref": {
+          "gaddis_chapter": 12,
+          "gaddis_section": "Sections 12.1 – 12.3",
+          "title": "Introduction to Recursion, Base Cases & Recursive Problem Solving",
+          "explanation": "Gaddis Chapter 12 introduces recursion from first principles: contrasting iterative loops with recursive functions, tracing call-stack frames for factorial and countdown examples, and proving why every recursive algorithm requires a base case.",
+          "explanation_es": "El Capítulo 12 de Gaddis enseña la recursión desde cero: contrastando bucles iterativos con funciones recursivas, rastreando los marcos de pila en factorial y cuenta regresiva, y demostrando por qué toda recursión exige un caso base."
+        },
+        "breakdown": {
+          "analogy": "Think of Russian nesting dolls (Matryoshka). Opening each doll reveals a smaller copy of the exact same problem (recursive step) until you reach the tiny solid doll in the center that doesn't open (base case) and you start stacking them back together.",
+          "analogy_es": "Piensa en las muñecas rusas (matrioshkas). Abrir cada muñeca revela una copia más pequeña del mismo problema (paso recursivo) hasta llegar a la muñeca sólida más pequeña que no se abre (caso base) y volver hacia afuera.",
+          "steps": [
+            "1. Measure Scaling (Big-O): Count how steps scale as `n` doubles—constant (1×), logarithmic (+1 step), linear (2×), or quadratic (4×).",
+            "2. Identify Base Case: Define the smallest trivial input where the answer is known immediately (`n == 0` or `n <= 1`).",
+            "3. Define Recursive Step: Reduce the problem toward the base case (`n * factorial(n - 1)`).",
+            "4. Choose Wisely: Prefer simple loops for flat counting; reach for recursion on naturally nested structures (trees, folders, divide-and-conquer)."
+          ],
+          "steps_es": [
+            "1. Medir Crecimiento (Big-O): Observa cómo crecen los pasos al duplicar `n`: constante (1×), logarítmico (+1 paso), lineal (2×) o cuadrático (4×).",
+            "2. Definir Caso Base: Identifica la entrada trivial cuya respuesta es inmediata (`n == 0` o `n <= 1`).",
+            "3. Paso Recursivo: Reduce el problema acercándolo al caso base (`n * factorial(n - 1)`).",
+            "4. Elegir Bien: Usa bucles para conteos planos y recursión para estructuras naturalmente anidadas (árboles, carpetas, divide y vencerás)."
+          ]
+        },
+        "deep_dive": {
+          "concept": "Call Stack Frames, Python's Recursion Limit (1000) & Divide-and-Conquer",
+          "detail": "Every recursive call allocates a new stack frame in RAM holding its own local `n` until the base case returns and unwinds the stack (`1 -> 2 -> 6 -> 24 -> 120`). Because Python does NOT perform Tail-Call Optimization (TCO), CPython sets `sys.getrecursionlimit()` to ~1000 frames to protect RAM. Yet recursion is the bedrock of fast O(n log n) divide-and-conquer algorithms like Merge Sort and Quicksort, as well as filesystem and JSON tree traversal.",
+          "detail_es": "Cada llamada recursiva crea un marco nuevo en la pila RAM con su propio `n` local hasta que el caso base retorna y desenrolla la pila (`1 -> 2 -> 6 -> 24 -> 120`). CPython fija un límite de ~1000 llamadas (`sys.getrecursionlimit()`) para proteger la RAM. Aun así, la recursión sustenta algoritmos veloces O(n log n) como Merge Sort, Quicksort y recorridos de árboles JSON o carpetas."
+        }
+      }
+    ]
+  },
+  {
+    "num": 18,
     "code_module": "Extended Ch 14",
     "title": "Database Programming with SQLite",
     "icon": "🗄️",
@@ -1785,8 +2697,8 @@ export const CHAPTERS_DATA = [
     "desc": "Connecting to SQLite databases, creating tables, parameterized CRUD queries, and preventing SQL injection attacks.",
     "sections": [
       {
-        "id": "12-1",
-        "num": "12.1",
+        "id": "18-1",
+        "num": "18.1",
         "title": "SQLite CRUD & Parameterized Queries",
         "why": "Flat text files can't handle multiple simultaneous users or indexed queries. Relational databases provide structured, indexed, ACID storage.",
         "concept": "`sqlite3.connect()`. `cur.execute()`. Always use `?` placeholders for user data to prevent catastrophic SQL injection attacks. `conn.commit()` saves changes.",
@@ -1827,7 +2739,7 @@ export const CHAPTERS_DATA = [
         "pitfall_es": "¡Usar f-strings (f'INSERT INTO ... {val}') para construir consultas SQL deja tu aplicación completamente vulnerable a ataques de inyección SQL!",
         "book_ref": {
           "gaddis_chapter": 14,
-          "gaddis_section": "Sections 14.1, 14.2 & 14.4",
+          "gaddis_section": "Sections 14.1 – 14.6 & 14.10",
           "title": "Database Programming with SQLite",
           "explanation": "Gaddis introduces relational databases: tables, rows, and columns. He demonstrates establishing a connection with sqlite3, obtaining a cursor, executing SQL queries, committing transactions, and parameterizing queries with '?' to protect data integrity.",
           "explanation_es": "Gaddis presenta las bases de datos relacionales: tablas, filas y columnas. Muestra cómo conectarse con sqlite3, obtener un cursor, ejecutar consultas SQL, confirmar transacciones con commit y parametrizar consultas con '?' para proteger la integridad de los datos."

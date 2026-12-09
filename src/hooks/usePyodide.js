@@ -26,7 +26,7 @@ export function usePyodide() {
           indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/"
         });
 
-        // Pre-populate Pyodide virtual filesystem with course starter files (Modules 7.1 & 7.2)
+        // Pre-populate Pyodide virtual filesystem with course starter files (Modules 7.1, 7.2, 8.1, 10.1, 10.2 & 11.2 public NC OSBM data)
         try {
           const starterFiles = {
             'shop_notes_1.txt': 'Check oil level before road test.\nBrake pads look good.\nCheck tire pressure after service.\n',
@@ -38,7 +38,30 @@ export function usePyodide() {
             'learning_python.txt': 'In Python you can store data in variables.\nIn Python you can model real systems with classes.\nIn Python you can persist records to disk files.\n',
             'pi_digits.txt': '3.1415926535\n  8979323846\n  2643383279\n',
             'discount.py': 'def calculate_discount(price, member):\n    """Return the price after a 10% member discount."""\n    if member:\n        return price * 0.90\n    return price\n',
-            'test_discount.py': 'from discount import calculate_discount\n\ndef test_member_discount():\n    assert calculate_discount(100, True) == 90\n\ndef test_nonmember_price():\n    assert calculate_discount(100, False) == 100\n\ndef test_zero_price():\n    assert calculate_discount(0, True) == 0\n'
+            'test_discount.py': 'from discount import calculate_discount\n\ndef test_member_discount():\n    assert calculate_discount(100, True) == 90\n\ndef test_nonmember_price():\n    assert calculate_discount(100, False) == 100\n\ndef test_zero_price():\n    assert calculate_discount(0, True) == 0\n',
+            'vehicle_rules.py': 'def speed_warning(speed):\n    return speed >= 70\n\ndef battery_safe(temp):\n    return 20 <= temp <= 45\n\ndef tire_status(psi):\n    if psi < 30:\n        return "Low"\n    elif psi <= 35:\n        return "Normal"\n    return "High"\n\ndef can_enter_sport_mode(speed, battery, critical_warning):\n    return speed < 100 and battery >= 20 and not critical_warning\n',
+            'test_vehicle_rules.py': 'import pytest\nfrom vehicle_rules import speed_warning, battery_safe, tire_status, can_enter_sport_mode\n\n@pytest.mark.parametrize("speed, expected", [(69, False), (70, True), (71, True)])\ndef test_speed_warning(speed, expected):\n    assert speed_warning(speed) == expected\n',
+            'test_validation_logic.py': 'def sequence_ok(previous, current, max_count=16):\n    return current == (previous + 1) % max_count\n\ndef test_normal_sequence():\n    assert sequence_ok(7, 8)\n\ndef test_wraparound():\n    assert sequence_ok(15, 0)\n\ndef test_missing_message():\n    assert not sequence_ok(7, 9)\n',
+            'NC_OSBM_Population_2020_2024_ClassData.csv': [
+              'county,pop_2020,pop_2024,numeric_change,growth_pct,births,deaths,natural_change,net_migration',
+              'Alamance,171476,185080,13604,7.9,8174,8365,-191,13795',
+              'Anson,22050,21900,-150,-0.7,1127,1500,-373,223',
+              'Ashe,26586,26431,-155,-0.6,881,1736,-855,700',
+              'Brunswick,136689,169448,32759,24.0,4849,8221,-3372,36131',
+              'Buncombe,269425,279533,10108,3.8,10134,12913,-2779,12887',
+              'Chatham,76255,82975,6720,8.8,2899,3595,-696,7416',
+              'Cumberland,334730,341758,7028,2.1,21990,13999,7991,-963',
+              'Durham,324863,343108,18245,5.6,17503,10142,7361,10884',
+              'Forsyth,382606,399059,16453,4.3,18838,17586,1252,15201',
+              'Guilford,541242,555569,14327,2.6,24697,22910,1787,12540',
+              'Harnett,133556,143338,9782,7.3,7992,5626,2366,7416',
+              'Johnston,216001,247249,31248,14.5,11843,8361,3482,27766',
+              'Lee,63286,68635,5349,8.5,3349,3148,201,5148',
+              'Mecklenburg,1115535,1204215,88680,7.9,63975,31713,32262,56418',
+              'New Hanover,225704,244809,19105,8.5,9228,9988,-760,19865',
+              'Orange,148707,153756,5049,3.4,4924,4043,881,4168',
+              'Wake,1129352,1235748,106396,9.4,55421,29184,26237,80159'
+            ].join('\n') + '\n'
           };
           for (const [name, content] of Object.entries(starterFiles)) {
             pyodide.FS.writeFile(name, content);
@@ -266,13 +289,13 @@ function preprocessCode(rawCode) {
       if (!args.includes('-s') && !args.some(a => a.startsWith('--capture'))) {
         args.push('--capture=sys');
       }
-      return `import sys, importlib, pytest\nimportlib.invalidate_caches()\nfor _m in list(sys.modules.keys()):\n    if _m.startswith('test_') or _m in ('discount', 'vehicle'):\n        sys.modules.pop(_m, None)\npytest.main(${JSON.stringify(args)})`;
+      return `import os, sys, importlib, pytest\nimportlib.invalidate_caches()\n_cwd = os.getcwd()\nfor _m, _mod in list(sys.modules.items()):\n    _mf = getattr(_mod, '__file__', '') or ''\n    if _m.startswith('test_') or _mf.startswith(_cwd):\n        sys.modules.pop(_m, None)\npytest.main(${JSON.stringify(args)})`;
     });
   }
 
-  // 3. Jupyter pip install invocation (!python -m pip install or !pip install)
-  if (/^\s*!\s*(?:python\s+-m\s+)?pip\s+install/m.test(c)) {
-    c = c.replace(/^\s*!\s*(?:python\s+-m\s+)?pip\s+install\s*(.*)$/gm, (_, pkgs) => {
+  // 3. Jupyter pip install invocation (!python -m pip install, !pip -q install, or !pip install)
+  if (/^\s*!\s*(?:python\s+-m\s+)?pip\s+(?:-[^\s]+\s+)*install\b/m.test(c)) {
+    c = c.replace(/^\s*!\s*(?:python\s+-m\s+)?pip\s+(?:-[^\s]+\s+)*install\s*(.*)$/gm, (_, pkgs) => {
       const msg = `Requirement already satisfied in Pyodide: ${(pkgs || '').trim()}`;
       return `print(${JSON.stringify(msg)})`;
     });

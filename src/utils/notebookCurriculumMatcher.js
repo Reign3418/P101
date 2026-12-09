@@ -8,6 +8,226 @@
 
 // Explicit mapping rules for known lecture notebooks
 const LECTURE_NOTEBOOK_RULES = [
+  // Module 14.1: Introduction to Algorithms (Prof. Jade Cao)
+  {
+    matcher: (name, id) => /(14\.1|algorithm)/i.test(name || '') || id === 'prof-cao-module-14-1',
+    chapterNum: 17,
+    sectionRules: [
+      // 17.2: Big-O Efficiency & Recursion vs Iteration
+      {
+        sectionNum: '17.2',
+        sectionId: '17-2',
+        triggers: [
+          /Algorithm\s*Efficiency/i,
+          /Big-?O/i,
+          /O\(1\)|O\(log\s*n\)|O\(n\)|O\(n²\)|O\(n\^2\)/i,
+          /Recursion\s*vs\.?\s*Iteration/i,
+          /4\.1\s*Iteration/i,
+          /4\.2\s*Recursion/i,
+          /4\.3\s*Factorial/i,
+          /4\.4\s*Connection\s*Back/i,
+          /factorial_iterative|factorial_recursive/i,
+          /countdown\(/i,
+          /mystery\(/i,
+          /base\s*case/i,
+          /recursive\s*step/i,
+          /Practice\s*4\s*—\s*Big-O/i,
+          /Practice\s*5\s*—\s*Recursion/i
+        ]
+      },
+      // 17.1: Searching & Sorting (Linear, Binary, Bubble, Selection)
+      {
+        sectionNum: '17.1',
+        sectionId: '17-1',
+        triggers: [
+          /Introduction\s*to\s*Algorithms/i,
+          /What\s*Is\s*an\s*Algorithm/i,
+          /Searching/i,
+          /Linear\s*Search/i,
+          /Binary\s*Search/i,
+          /Sorting/i,
+          /Bubble\s*Sort/i,
+          /Selection\s*Sort/i,
+          /smallest_index/i,
+          /middle\s*=\s*\(low\s*\+\s*high\)\s*\/\/\s*2/i,
+          /Wrap-Up|Exit\s*Ticket|Coddy\s*Visualize|Python\s*Tutor/i
+        ]
+      }
+    ]
+  },
+  // Module 11.2: NC Population Investigation — Analytics & Viz (Prof. Jade Cao)
+  {
+    matcher: (name, id) => /(11\.2|nc[_\s-]*population|osbm)/i.test(name || '') || id === 'prof-cao-module-11-2',
+    chapterNum: 14,
+    sectionRules: [
+      {
+        sectionNum: '14.2',
+        sectionId: '14-2',
+        triggers: [
+          /Module\s*11\.2/i,
+          /NC\s*Population/i,
+          /Can\s*Migration\s*Rescue/i,
+          /Nested\s*Loop/i,
+          /How\s*Do\s*Analysts\s*Get\s*Data/i,
+          /NC_OSBM_Population/i,
+          /Unit\s*of\s*analysis/i,
+          /Where\s*Is\s*North\s*Carolina\s*Growing/i,
+          /Why\s*Does\s*Population\s*Change/i,
+          /Comparable\s*Rates/i,
+          /Quadrant\s*Analysis/i,
+          /Starting\s*Size/i,
+          /Migration\s*Related\s*to\s*Growth/i,
+          /Simple\s*Regression|np\.polyfit/i,
+          /residual/i,
+          /Find\s*the\s*Exceptions/i,
+          /Local\s*Spotlight|Harnett|Chatham/i,
+          /Estimate\s*vs\s*Projection|projected_growth/i,
+          /natural_change|net_migration|migration_rate/i,
+          /Final\s*Takeaways|Assignment/i
+        ]
+      }
+    ]
+  },
+  // Module 11.1: Analyst Thinking — Seven Lenses (Prof. Jade Cao)
+  {
+    matcher: (name, id) => /(11\.1|analytics_viz|analyst.*think)/i.test(name || '') || id === 'prof-cao-module-11-1',
+    chapterNum: 14,
+    sectionRules: [
+      {
+        sectionNum: '14.1',
+        sectionId: '14-1',
+        triggers: [
+          /Module\s*11/i,
+          /Seven\s*Ways\s*Analysts\s*Think/i,
+          /modern\s*analyst\s*workflow/i,
+          /Consumer\s*Insights|candy|winpercent/i,
+          /Product\s*Analytics|lego_sets|lego_themes|\.merge\(/i,
+          /Election\s*Data|Counts,\s*Rates|early_in_person/i,
+          /How\s*Strong\s*Is\s*the\s*Evidence|reddit|posts_analyzed/i,
+          /Trend\s*vs\.?\s*Noise|unrate|rolling_3m/i,
+          /Sports\s*Analytics|Volume\s*vs\.?\s*Efficiency|points_per_fga|nba/i,
+          /Cybersecurity|Rare\s*Events|cic_counts|confusion/i,
+          /The\s*Seven\s*Lenses/i,
+          /AI-Era\s*Analytics|AI\s*prompt\s*pattern/i,
+          /Analyst\s*Mini-Project|Deliverables|Explorer|Closing/i,
+          /groupby\(|plt\.figure|plt\.subplots/i
+        ]
+      }
+    ]
+  },
+  // Module 10.2: Automotive Validation — Messy CAN Bus Signals (Prof. Jade Cao)
+  {
+    matcher: (name, id) => /(10\.2|validation_in_cars|can[_\s-]*validation)/i.test(name || '') || id === 'prof-cao-module-10-2',
+    chapterNum: 13,
+    sectionRules: [
+      {
+        sectionNum: '13.2',
+        sectionId: '13-2',
+        triggers: [
+          /Module\s*10/i,
+          /When\s*the\s*Real\s*World\s*Gets\s*Messy/i,
+          /network\s*of\s*small\s*computers|ECU|CAN\s*=/i,
+          /DBC|vehicle_demo\.dbc|cantools/i,
+          /Decode\s*a\s*CAN\s*frame|decode_message/i,
+          /share\s*one\s*bus|arbitration/i,
+          /virtual\s*CAN\s*bus|can\.Bus|can\.Message/i,
+          /no\s*message\s*can\s*be\s*a\s*failure|timeout/i,
+          /can\s*we\s*trust\s*it|wheel_speeds|find_suspicious_wheels|median/i,
+          /frozen[- ]sensor|believable\s*number/i,
+          /message\s*was\s*skipped|sequence_ok|max_count/i,
+          /too\s*small|reconstruct/i,
+          /requirements\s*can\s*be\s*wrong/i,
+          /Fault\s*Injection|HIL|Hardware-in-the-Loop/i,
+          /messy_drive_log\.csv|vehicle_status_bytes|wheel_speed_bytes/i,
+          /Vehicle\s*Validation\s*Investigation|Validation\s*Summary/i,
+          /test_validation_logic\.py|pytest/i,
+          /Explorer\s*Path|Challenge|Career\s*connection|References/i
+        ]
+      }
+    ]
+  },
+  // Module 10.1: Automotive Test Automation — Vehicle Rules & pytest (Prof. Jade Cao)
+  {
+    matcher: (name, id) => /(10\.1|test_auto_in_cars|vehicle_rules)/i.test(name || '') || id === 'prof-cao-module-10-1',
+    chapterNum: 13,
+    sectionRules: [
+      {
+        sectionNum: '13.1',
+        sectionId: '13-1',
+        triggers: [
+          /Test\s*Automation\s*—\s*Automotive/i,
+          /Vehicle\s*Validation\s*Engineer/i,
+          /Python\s*at\s*Work|General\s*Motors|Ford/i,
+          /Career\s*Spotlight/i,
+          /From\s*a\s*Requirement\s*to\s*Logic|speed_warning/i,
+          /Boundary\s*Thinking/i,
+          /Battery\s*Temperature|battery_safe/i,
+          /Boolean\s*Logic|should_brake|Truth\s*Table/i,
+          /Test\s*Cases\s*Before\s*Code|Sport\s*Mode|can_enter_sport_mode/i,
+          /Automated\s*Tests|pytest\.mark\.parametrize/i,
+          /Failure\s*Can\s*Be\s*Useful/i,
+          /Tire\s*Pressure|tire_status/i,
+          /Automotive\s*Validation\s*Studio|vehicle_rules\.py|test_vehicle_rules\.py/i,
+          /Vehicle\s*Safety\s*Validation|Guided\s*Path|Explorer\s*Path|Open\s*Challenge|Exit\s*Check|Resources/i
+        ]
+      }
+    ]
+  },
+  // Module 9.2: How Programs Are Designed (Prof. Jade Cao)
+  {
+    matcher: (name, id) => /(9\.2|review2|how_programs_are_designed)/i.test(name || '') || id === 'prof-cao-module-9-2',
+    chapterNum: 12,
+    sectionRules: [
+      {
+        sectionNum: '12.2',
+        sectionId: '12-2',
+        triggers: [
+          /Module\s*9\.2/i,
+          /How\s*Programs\s*Are\s*Designed/i,
+          /Start\s*with\s*the\s*Problem/i,
+          /Algorithm:\s*The\s*Solution\s*Before\s*the\s*Syntax|find_largest|find_lowest/i,
+          /Decomposition/i,
+          /Abstraction/i,
+          /Function\s*or\s*Class/i,
+          /Inheritance:\s*Why\s*Does\s*It\s*Exist|super\(\)/i,
+          /IS-A\s*vs\.?\s*HAS-A/i,
+          /Mini\s*Course\s*Management\s*System|enroll\(|show_roster|roster_names/i,
+          /Separation\s*of\s*Concerns|save_roster/i,
+          /Requirement\s*→\s*Test|test_new_course/i,
+          /Correctness,\s*Design,\s*and\s*Style/i,
+          /Project\s*Thinking|Exit\s*Ticket|What\s*to\s*Remember|Homework\s*—\s*Module\s*9\.2/i,
+          /Contact\s*Manager|Employee\s*hierarchy|ShoppingCart/i
+        ]
+      }
+    ]
+  },
+  // Module 9.1: How Python Really Works (Prof. Jade Cao)
+  {
+    matcher: (name, id) => /(9\.1|review1|how_python_really_works)/i.test(name || '') || id === 'prof-cao-module-9-1',
+    chapterNum: 12,
+    sectionRules: [
+      {
+        sectionNum: '12.1',
+        sectionId: '12-1',
+        triggers: [
+          /Module\s*9\.1/i,
+          /How\s*Python\s*Really\s*Works/i,
+          /Reconnect\s*the\s*Pieces|get_passing_students/i,
+          /Variable\s*Is\s*a\s*Box|Objects\s*Are\s*Everywhere/i,
+          /Immutable\s*Objects|Reassignment\s*Is\s*Not\s*Mutation|Strings\s*Are\s*Immutable/i,
+          /Mutable\s*Objects/i,
+          /Two\s*Names\s*Can\s*Refer|Independent\s*Copy|Alias/i,
+          /Equality\s*vs\.?\s*Identity|`?is\s*None`?/i,
+          /Pass\s*Data\s*to\s*a\s*Function|mutate_list|reassign_list/i,
+          /Scope:\s*Which\s*Name/i,
+          /Revisit\s*Classes|What\s*Does\s*`?self`?\s*Mean|Independent\s*State/i,
+          /Control\s*Flow:\s*Who\s*Decides/i,
+          /Trace\s*Before\s*You\s*Run|record_pass/i,
+          /StudyTracker|TemperatureTracker|Exit\s*Ticket|What\s*to\s*Remember|Homework\s*—\s*Module\s*9\.1/i
+        ]
+      }
+    ]
+  },
   // Module 8.1: Testing Your Code (Prof. Jade Cao)
   {
     matcher: (name, id) => /(8\.1|testing|test_your_code|pytest)/i.test(name || '') || id === 'prof-cao-module-8-1',
@@ -377,6 +597,67 @@ const LECTURE_NOTEBOOK_RULES = [
 // Fallback topic detector for any custom or uploaded notebook (.ipynb)
 const TOPIC_SIGNATURES = [
   {
+    chapterNum: 17, // Module 14.1 (Algorithms: Search, Sort, Big-O, Recursion)
+    defaultSectionNum: '17.1',
+    weight: (text) => {
+      let score = 0;
+      if (/\b(binary\s*search|linear\s*search|bubble\s*sort|selection\s*sort)\b/i.test(text)) score += 7;
+      if (/\b(big-?o|O\(log\s*n\)|O\(n\^?2\)|O\(n²\)|recursion|base\s*case)\b/i.test(text)) score += 6;
+      if (/\b(factorial_recursive|binary_search)\b/i.test(text)) score += 6;
+      return score;
+    }
+  },
+  {
+    chapterNum: 16, // Module 13.1 & 13.2 (Software Dev: Tkinter GUI & CRUD)
+    defaultSectionNum: '16.1',
+    weight: (text) => {
+      let score = 0;
+      if (/\b(tkinter|ttk\.Combobox|mainloop\(\)|curselection\(\))\b/i.test(text)) score += 7;
+      if (/\b(CRUD|callback|Listbox|messagebox)\b/i.test(text)) score += 5;
+      return score;
+    }
+  },
+  {
+    chapterNum: 15, // Module 12.1 & 12.2 (Game Dev: Pygame, Game Loop, Collision, Gravity)
+    defaultSectionNum: '15.1',
+    weight: (text) => {
+      let score = 0;
+      if (/\b(pygame|colliderect|clock\.tick|display\.flip)\b/i.test(text)) score += 7;
+      if (/\b(game\s*loop|game\s*state|gravity|hitbox|frames\s*per\s*second)\b/i.test(text)) score += 5;
+      return score;
+    }
+  },
+  {
+    chapterNum: 14, // Module 11.1 & 11.2 (Data Analytics, pandas, matplotlib, regression)
+    defaultSectionNum: '14.1',
+    weight: (text) => {
+      let score = 0;
+      if (/\b(pandas|pd\.read_csv|pd\.DataFrame|groupby\(|np\.polyfit)\b/i.test(text)) score += 7;
+      if (/\b(matplotlib|plt\.figure|plt\.subplots|residual|quadrant\s*analysis)\b/i.test(text)) score += 5;
+      return score;
+    }
+  },
+  {
+    chapterNum: 13, // Module 10.1 & 10.2 (Automotive Test Automation & CAN Validation)
+    defaultSectionNum: '13.1',
+    weight: (text) => {
+      let score = 0;
+      if (/\b(cantools|python-can|pytest\.mark\.parametrize|vehicle_rules|sequence_ok)\b/i.test(text)) score += 7;
+      if (/\b(CAN\s*bus|ECU|DBC|fault\s*injection|Hardware-in-the-Loop|HIL|speed_warning|tire_status)\b/i.test(text)) score += 6;
+      return score;
+    }
+  },
+  {
+    chapterNum: 12, // Module 9.1 & 9.2 (Mental Model: Mutability, Aliasing, Program Design)
+    defaultSectionNum: '12.1',
+    weight: (text) => {
+      let score = 0;
+      if (/\b(reassignment|mutability|aliasing|object\s*identity|is\s+None)\b/i.test(text)) score += 6;
+      if (/\b(decomposition|abstraction|separation\s*of\s*concerns)\b/i.test(text)) score += 5;
+      return score;
+    }
+  },
+  {
     chapterNum: 11, // Module 8.1 (Testing, assert, pytest, refactoring)
     defaultSectionNum: '11.1',
     weight: (text) => {
@@ -390,8 +671,8 @@ const TOPIC_SIGNATURES = [
     }
   },
   {
-    chapterNum: 12, // Extended Ch 14 (SQLite)
-    defaultSectionNum: '12.1',
+    chapterNum: 18, // Extended Ch 14 (SQLite)
+    defaultSectionNum: '18.1',
     weight: (text) => {
       let score = 0;
       if (/sqlite3\.(connect|cursor)/i.test(text)) score += 7;
